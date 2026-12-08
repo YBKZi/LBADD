@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Stand Battle</title>
+<title>Le Bizzarre Avventure di Daniele</title>
 <meta name="claude:search" content="Stand Battle is a 2D pixel-art fighting game in the style of JoJo's Bizarre Adventure. Pick a fighter and a location, then battle the CPU, a friend on the same keyboard or online, with stands, heat attacks and time stops. Modes include versus, survival, training and online rooms; it can be played with keyboard, gamepad or touch.">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1648,10 +1648,10 @@ function drawTitle(){
  ctx.save();ctx.translate(W/2,170);ctx.globalAlpha=.2;ctx.fillStyle='#ffd678';
  for(let i=0;i<18;i++){const a=i*Math.PI/9+G.t*.004;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*900,Math.sin(a)*900);ctx.lineTo(Math.cos(a+.1)*900,Math.sin(a+.1)*900);ctx.closePath();ctx.fill();}
  ctx.restore();
- for(let i=0;i<4;i++){const x=150+i*220;ctx.save();ctx.globalAlpha=.9;if(CHARS[i].spr&&sprOK(CHARS[i]))drawSprAt('idle',x+60,650,2.2,false,CHARS[i]);else drawPortrait(ctx,CHARS[i],x+60,420,1.7,i>1);ctx.restore();}
- ctx.fillStyle='rgba(5,3,14,.62)';ctx.fillRect(0,92,W,150);
- logo('STAND BATTLE',W/2,200,140);
- txt('ARCADE EDITION',W/2,236,26,'#7fe0ff','center',4);
+ ctx.fillStyle='rgba(5,3,14,.62)';ctx.fillRect(0,100,W,190);
+ const tl=(t,y,sz)=>{txt(t,W/2+6,y+6,sz,'#c0245f','center',10,900);txt(t,W/2,y,sz,'#ffd678','center',10,900);};
+ tl('LE BIZZARRE AVVENTURE',184,72);tl('DI DANIELE',262,96);
+ txt('ARCADE EDITION',W/2,334,26,'#7fe0ff','center',4);
  if(G.t%60<38)txt(TOUCH?'TOCCA PER INIZIARE':'PREMI UN TASTO QUALSIASI',W/2,498,32,'#fff','center',5);
  padTag();
  HOT.push({x:0,y:0,w:W,h:H,fn:()=>{G.credit=Math.max(1,G.credit);G.scene='menu';sfx('ok');if(TOUCH){try{const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(r&&!document.fullscreenElement){const q=r.call(d);q&&q.then&&q.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}}catch(e){}}}});
