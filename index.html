@@ -1187,7 +1187,7 @@ const bgC=document.createElement('canvas');bgC.width=W;bgC.height=H;
  g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,GROUND-8,W,2);
 })();
 /* ---------------- LOCATION ---------------- */
-const SKS={daniele:['dan','dan2','dan3','dan4'],kevin:['kev','kev2','kev3','kev4'],emanuele:['ema','ema2','ema3']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
+const SKS={daniele:['dan','dan2','dan3','dan4'],kevin:['kev','kev2','kev3','kev4'],emanuele:['ema','ema3','ema2']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
 function defOf(i,k){const d=CHARS[i];k=k|0;if(!d||!SKS[d.id]||!k)return d;const key=i+'_'+k;return SKD[key]||(SKD[key]=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{sp:SKS[d.id][k],skin:k,base:i}));}
 const SK=(s,i)=>(G.skm[s][CHARS[i].id]|0)%SKN(CHARS[i].id);
 function PD(s){const p=s?G.p2:G.p1;let k=SK(s,p);if(s===1&&G.p1===G.p2&&SKS[CHARS[p].id]&&SK(0,p)===k)k=(k+1)%SKN(CHARS[p].id);return defOf(p,k);}
