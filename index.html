@@ -1202,6 +1202,7 @@ const NPCI={
  ronnie_vance:{stand:'free_bird',standName:'FREE BIRD',hex:[4,5,3,4,5,3],quote:'Patience finds what others miss.',
   moves:['Razor Plume','Sky Hunter','Iron Gust','Screech Break']},
  jotaro:{real:'Jotaro Kujo',job:'Biologo marino',part:'JoJo parte 4',stand:'star_platinum',standName:'STAR PLATINUM',hex:[5,5,3,5,5,4],moves:['Ora Ora Ora','Star Finger','Time Stop']},
+ dexter:{stand:'dollar_bill',standName:'DOLLAR BILL'},
  ciccio:{nick:'CICCIOGAMER89',stand:'shell_shock',standName:'SHELL SHOCK',moves:['Difesa Totale','Vibrazione della Corazza','Attacco con le Chele','Carica Rotante','Sperone sul Braccio','Scavo di Precisione']}
 };
 NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
@@ -1209,7 +1210,7 @@ NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
 let NPCF=null;
 function npcFaces(){if(NPCF)return NPCF;NPCF={};fetch('npc/faces.json').then(r=>r.json()).then(d=>{for(const k in d){const im=new Image();im.src='data:image/png;base64,'+d[k];NPCF[k]=im;}}).catch(()=>{});return NPCF;}
 const NPCSK={ronnie_vance:['ronnie_vance','ronnie_vance_stagione_4']};
-const NPCST=[{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'}];
+const NPCST=[{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'}];
 let NPCD=null;
 function loadNpc(id){return (NPCD||(NPCD=fetch('npc/npc.json').then(r=>r.json()))).then(d=>{const k='npc_'+id;if(!SETS[k]&&d[id]){const im=new Image();im.src='data:image/png;base64,'+d[id].a;const port=d[id].p.map(p=>{const i=new Image();i.src='data:image/png;base64,'+p;return i;});SETS[k]={img:im,meta:d[id].m,sps:{},rim:'rgba(255,255,255,.5)',port,K:{idle:'f0',atk:'f0'},noFade:true};}return SETS[k];});}
 function defOf(i,k){const d=CHARS[i];k=k|0;if(!d||!SKS[d.id]||!k)return d;const key=i+'_'+k;return SKD[key]||(SKD[key]=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{sp:SKS[d.id][k],skin:k,base:i}));}
