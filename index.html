@@ -884,7 +884,7 @@ function drawSprAt(key,x,y,sc,mirror,d){
  ctx.save();sc*=(Z.sps[key]||1)*(d.hs||1);ctx.translate(x,y);ctx.scale(mirror?-sc:sc,sc);blitSpr(mm,-mm.px,-mm.h,Z);ctx.restore();return true;
 }
 const eo=k=>1-(1-k)*(1-k);
-const STZ=[1,1,1.4,1.06,1];let _zs=1;
+const STZ=[1,1,1.4,1.35,1.3];let _zs=1;
 function drawSpriteChar(f){
  const Z=SETOF(f.def),key=Z.pose(f),m=Z.meta[key],S=(Z.sps[key]||1)*(f.def.hs||1)*_zs,st=f.state,A=f.atk,face=f.face;
  if(f._pf!==G.t){f._pf=G.t;if(f._cur!==key){f._prev=f._cur;f._cur=key;f._ct=0;}else f._ct++;}
@@ -1380,7 +1380,7 @@ function PD(s){const p=s?G.p2:G.p1;let k=SK(s,p);if(s===1&&G.p1===G.p2&&SKS[CHAR
 function skinSide(){return NETF.on?(NETF.host?0:1):(G.phase===0?0:1);}
 function skinOK(){const s=skinSide();return G.cur<CHARS.length&&!!SKS[CHARS[G.cur].id]&&!(NETF.on&&NETF.myPick>=0);}
 function skinStep(d){if(!skinOK())return;const s=skinSide(),id=CHARS[G.cur].id;const n=SKN(id);G.skm[s][id]=(SK(s,G.cur)+d+n)%n;G.skSet[s]=1;sfx('ui');try{if(s===0||NETF.on)localStorage.setItem('sbSkins',JSON.stringify(G.skm[s]));}catch(e){}}
-const STAGES=[{name:'CITTÀ NOTTURNA',sub:'neon e pioggia'},{name:'COLOSSEO',sub:'arena al tramonto'},{name:'OFFICINA ALESSANDRINI',sub:'dal 1968'},{name:'ACCADEMIA',sub:'cortile'},{name:'VILLA SPADA',sub:'in fiamme'},{name:'CASUALE',sub:'a sorpresa'}];
+const STAGES=[{name:'CITTÀ NOTTURNA',sub:'neon e pioggia'},{name:'COLOSSEO',sub:'arena al tramonto'},{name:'OFFICINA',sub:'dal 1968'},{name:'ACCADEMIA',sub:'cortile'},{name:'VILLA SPADA',sub:'in fiamme'},{name:'CASUALE',sub:'a sorpresa'}];
 const BGS=[null,null,null,null,null];
 const TORCH=[{x:132,y:352},{x:834,y:352}];
 function buildColosseo(){
@@ -1621,7 +1621,12 @@ function drawDust(){
  ctx.restore();
 }
 function drawWorld(){
- const SG=G.stageCur||0;_zs=STZ[SG]||1;ctx.drawImage(stageBG(SG),0,0);if(SG===1)drawAmbColosseo();else if(SG===2)drawAmbOfficina();else if(SG===3)drawAmbAcc();else if(SG===4)drawAmbVilla();else drawAmbience();
+ const SG=G.stageCur||0;_zs=STZ[SG]||1;
+ // la location scorre seguendo i personaggi (parallasse): lo sfondo si sposta, i personaggi restano sempre della stessa grandezza
+ const PS=1.06,pox=clamp((W/2-(G.cxm==null?W/2:G.cxm))*.075,-28,28);
+ ctx.save();ctx.translate(W/2+pox,GROUND);ctx.scale(PS,PS);ctx.translate(-W/2,-GROUND);
+ ctx.drawImage(stageBG(SG),0,0);if(SG===1)drawAmbColosseo();else if(SG===2)drawAmbOfficina();else if(SG===3)drawAmbAcc();else if(SG===4)drawAmbVilla();else drawAmbience();
+ ctx.restore();
  const [a,b]=G.f;
  const order=[a,b];
  const cA=G.cine?G.cine.a:null;
