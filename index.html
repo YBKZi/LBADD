@@ -1190,6 +1190,24 @@ const bgC=document.createElement('canvas');bgC.width=W;bgC.height=H;
 const SKS={daniele:['dan','dan2','dan3','dan4'],kevin:['kev','kev2','kev3','kev4'],emanuele:['ema','ema3','ema2']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
 /* PERSONAGGI EXTRA: solo asset (nessuna stat, non selezionabili). Sprite in npc/npc.json, caricati a richiesta con loadNpc(id) */
 const NPC=[['ciccio','CICCIO'],['dexter','DEXTER'],['egildo','EGILDO'],['favij','FAVIJ'],['gioele','GIOELE'],['jotaro','JOTARO'],['max_temper','MAX TEMPER'],['ronnie_vance','RONNIE VANCE'],['simon','SIMON']].map(a=>({id:a[0],name:a[1],sel:false}));
+/* schede fornite dall'utente (hex: potenza, velocità, raggio, durabilità, precisione, potenziale; A=5 … E=1) */
+const NPCI={
+ favij:{real:'Lorenzo Ostuni',born:'01/06/1994',nat:'Italiana',job:'Youtuber / Creator',h:'178 cm',w:'64 kg',group:'Alleato del gruppo',stand:'chromatic_vanguard',standName:'CHROMATIC VANGUARD',hex:[4,5,5,4,4,5],
+  standInfo:{type:'A lungo raggio',look:'Umanoide',h:'210 cm',w:'95 kg',colors:'Bianco, Blu, Nero',main:'Manipolazione digitale e distorsione della realtà attraverso glitch e codice.'},
+  moves:['Pixel Break','Glitch Step','Code Barrier','Error 404']},
+ gioele:{real:'Gioele Garofoli',job:'Padre di Daniele',stand:'gioele_stand',standName:'BLOOD RED SKIES',quote:'La vera forza non è nel potere, ma nella responsabilità di ciò che si protegge.',
+  moves:['Silver Deflection','Crimson Crescent','Tribal Lock','Scarlet Barrage']},
+ max_temper:{job:'DJ / Studente',stand:'synthetic_pulse',standName:'SYNTHETIC PULSE',hex:[4,5,3,4,5,5],
+  moves:['Distorsione Sonora','Distorsione Massima','Onda Sonora','Impulsi Multidirezionali','Contrasto delle Vibrazioni','Analisi Acustica','Risonanza']},
+ ronnie_vance:{stand:'free_bird',standName:'FREE BIRD',hex:[4,5,3,4,5,3],quote:'Patience finds what others miss.',
+  moves:['Razor Plume','Sky Hunter','Iron Gust','Screech Break']},
+ jotaro:{stand:'star_platinum',standName:'STAR PLATINUM'},
+ ciccio:{stand:'shell_shock',standName:'SHELL SHOCK'}
+};
+NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
+/* volti dei personaggi bloccati (piccoli, caricati alla prima schermata di selezione) */
+let NPCF=null;
+function npcFaces(){if(NPCF)return NPCF;NPCF={};fetch('npc/faces.json').then(r=>r.json()).then(d=>{for(const k in d){const im=new Image();im.src='data:image/png;base64,'+d[k];NPCF[k]=im;}}).catch(()=>{});return NPCF;}
 const NPCSK={ronnie_vance:['ronnie_vance','ronnie_vance_stagione_4']};
 const NPCST=[{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'}];
 let NPCD=null;
@@ -1837,6 +1855,15 @@ function drawSelect0(){
  if(on){const pk=NETF.peerPick>=0,col=pk?'#8dff9a':'#ffd678',lab=pk?'HA SCELTO':'STA SCEGLIENDO';
   if(NETF.host)txt(lab,664,58+60,15,col,'left',3);else txt(lab,296,58+60,15,col,'right',3);
   const mk=NETF.myPick>=0;if(mk){if(NETF.host)txt('HAI SCELTO',296,58+60,15,'#8dff9a','right',3);else txt('HAI SCELTO',664,58+60,15,'#8dff9a','left',3);}}
+ {const F=npcFaces(),n=NPC.length,tw2=30,gp=(290-n*tw2)/(n-1),ty=76,th2=46;
+  for(let k=0;k<n;k++){const x=340+k*(tw2+gp),im=F[NPC[k].id];
+   ctx.fillStyle='rgba(12,8,26,.88)';ctx.fillRect(x,ty,tw2,th2);
+   if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.beginPath();ctx.rect(x+1,ty+1,tw2-2,th2-2);ctx.clip();try{ctx.filter='grayscale(1) brightness(.55)';}catch(e){}
+    const r=Math.max((tw2-2)/im.naturalWidth,(th2-2)/im.naturalHeight)*1.05,w=im.naturalWidth*r,h=im.naturalHeight*r;ctx.drawImage(im,x+tw2/2-w/2,ty+2,w,h);try{ctx.filter='none';}catch(e){}ctx.restore();}
+   ctx.fillStyle='rgba(8,5,18,.35)';ctx.fillRect(x,ty,tw2,th2);
+   ctx.strokeStyle='rgba(255,214,120,.22)';ctx.lineWidth=1.5;ctx.strokeRect(x,ty,tw2,th2);
+   const lx=x+tw2/2,ly=ty+th2-10;ctx.fillStyle='#ffd678';ctx.fillRect(lx-4.5,ly,9,7);ctx.strokeStyle='#ffd678';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(lx,ly,3.2,Math.PI,0);ctx.stroke();}
+ }
  for(let i=0;i<4;i++){
   const sk=SKS[CHARS[i].id]?SK(NETF.on?(NETF.host?0:1):skinSide(),i):0,d=defOf(i,sk),gx=340+(i%2)*150,gy=130+((i/2)|0)*160,tw=140,th=150,sel=G.cur===i;
   HOT.push({x:gx,y:gy,w:tw,h:th,fn:()=>{if(NETF.on&&NETF.myPick>=0)return;G.cur=i;pick(i);}});
