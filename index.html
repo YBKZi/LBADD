@@ -1190,6 +1190,7 @@ const bgC=document.createElement('canvas');bgC.width=W;bgC.height=H;
 const SKS={daniele:['dan','dan2','dan3','dan4'],kevin:['kev','kev2','kev3','kev4'],emanuele:['ema','ema3','ema2']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
 /* PERSONAGGI EXTRA: solo asset (nessuna stat, non selezionabili). Sprite in npc/npc.json, caricati a richiesta con loadNpc(id) */
 const NPC=[['ciccio','CICCIO'],['dexter','DEXTER'],['egildo','EGILDO'],['favij','FAVIJ'],['gioele','GIOELE'],['jotaro','JOTARO'],['max_temper','MAX TEMPER'],['ronnie_vance','RONNIE VANCE'],['simon','SIMON']].map(a=>({id:a[0],name:a[1],sel:false}));
+const NPCST=[{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'}];
 let NPCD=null;
 function loadNpc(id){return (NPCD||(NPCD=fetch('npc/npc.json').then(r=>r.json()))).then(d=>{const k='npc_'+id;if(!SETS[k]&&d[id]){const im=new Image();im.src='data:image/png;base64,'+d[id].a;const port=d[id].p.map(p=>{const i=new Image();i.src='data:image/png;base64,'+p;return i;});SETS[k]={img:im,meta:d[id].m,sps:{},rim:'rgba(255,255,255,.5)',port,K:{idle:'f0',atk:'f0'},noFade:true};}return SETS[k];});}
 function defOf(i,k){const d=CHARS[i];k=k|0;if(!d||!SKS[d.id]||!k)return d;const key=i+'_'+k;return SKD[key]||(SKD[key]=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{sp:SKS[d.id][k],skin:k,base:i}));}
