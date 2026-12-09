@@ -403,7 +403,7 @@ const CHARS=[
   G:{name:'SCREECH BREAK',style:'slash',total:335,dur:150,reach:230}},
 { id:'ciccio',spr:true,npc:true,sp:'npc_ciccio',name:'CICCIO',role:'ALLEATO',standName:'SHELL SHOCK',
   line:'CICCIOGAMER89. Corazza e chele.',quote:'Sotto la corazza non passa niente.',
-  stats:[3,2,3],hex:[3,2,3,5,3,3],hp:1000,speed:3.6,jump:-13,
+  stats:[3,3,3],hex:[3,3,3,5,3,3],hp:1000,speed:3.6,jump:-13,
   look:LK({skin:'#d8a47e',hair:'short',hc:'#1a1410',shirt:'#1c1a16',shirt2:'#2c2820',sleeve:'#1c1a16',fore:'#d8a47e',pants:'#1c1a18',accent:'#ffd24a'}),
   st:{spr:'shell_shock',style:'star',c1:'#b8883a',c2:'#d8442a',c3:'#7a4a1a',glow:'#5affe0'},
   L:[M(base.L1,{dmg:27}),M(base.L2,{dmg:27}),M(base.L3,{dmg:36})],H:M(base.H,{dmg:72}),A:base.A,
@@ -1431,7 +1431,7 @@ const NPCI={
  dexter:{real:'ilvostrocarodexter',role:'Antagonista',stand:'dollar_bill',standName:'DOLLAR BILL',hex:[3,3,4,3,4,3],
   bio:'Manipolatore, provocatorio e calcolatore: preferisce la pressione psicologica alla forza bruta. Con Dollar Bill trasforma il denaro in un\'arma strategica, logorando l\'avversario fino alla bancarotta spirituale.',
   moves:['Capital Gain','Inflation','Tax Collection','Corpo di Carta']},
- ciccio:{nick:'CICCIOGAMER89',hex:[3,2,3,5,3,3],stand:'shell_shock',standName:'SHELL SHOCK',moves:['Difesa Totale','Vibrazione della Corazza','Attacco con le Chele','Carica Rotante','Sperone sul Braccio','Scavo di Precisione']}
+ ciccio:{nick:'CICCIOGAMER89',hex:[3,3,3,5,3,3],stand:'shell_shock',standName:'SHELL SHOCK',moves:['Difesa Totale','Vibrazione della Corazza','Attacco con le Chele','Carica Rotante','Sperone sul Braccio','Scavo di Precisione']}
 };
 NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
 /* volti piccoli (schermata di selezione) */
