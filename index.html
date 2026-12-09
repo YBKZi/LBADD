@@ -2180,7 +2180,7 @@ function arcNext(){
   G.scene='arcend';G.sceneT=0;sfx('win');return;}
  A.idx++;G.scene='arcmap';G.sceneT=0;sfx('ok');
 }
-function arcStartFight(){G.p2=G.arc.opp[G.arc.idx];G.skm[1][CHARS[G.p2].id]=(Math.random()*SKN(CHARS[G.p2].id))|0;startMatch();}
+function arcStartFight(){G.p2=G.arc.opp[G.arc.idx];G.skm[1][CHARS[G.p2].id]=0;startMatch();}
 function arcUpdate(){
  G.sceneT++;
  if(G.scene==='arcmap'){if(CONFIRM()||G.sceneT>300){G.scene='dialog';G.sceneT=0;G.dlg={i:0,t:0};sfx('ui');}else if(anyEdge('Escape'))toMenu();return;}
@@ -2277,11 +2277,11 @@ function selectUpdate(){
 function pick(i){
  if(i<CHARS.length&&CHARS[i].locked){sfx('block');return;}
  sfx('ui');
- if(i>=CHARS.length){const pool=CHARS.map((d,k)=>k).filter(k=>charReady(k)&&!CHARS[k].locked);i=pool[(Math.random()*pool.length)|0];const sd=NETF.on?(NETF.host?0:1):skinSide(),id=CHARS[i].id;if(SKS[id]&&!(NETF.on&&NETF.myPick>=0)){G.skm[sd][id]=(Math.random()*SKN(id))|0;G.skSet[sd]=1;}G.cur=i;}
+ if(i>=CHARS.length){const pool=CHARS.map((d,k)=>k).filter(k=>charReady(k)&&!CHARS[k].locked);i=pool[(Math.random()*pool.length)|0];const sd=NETF.on?(NETF.host?0:1):skinSide(),id=CHARS[i].id;if(SKS[id]&&!(NETF.on&&NETF.myPick>=0)){G.skm[sd][id]=0;G.skSet[sd]=1;}G.cur=i;}
  if(!charReady(i)){ensureChar(i);return;}
  if(NETF.on){onlinePick(i);return;}
- if(G.phase===0){G.p1=i;if(G.play==='arcade'){startArcade();return;}if(G.mode==='cc')G.skm[0][CHARS[i].id]=(Math.random()*SKN(CHARS[i].id))|0;G.phase=1;G.cur=i===0?1:0;}
- else{G.p2=i;if(G.mode!=='2p'&&G.play!=='training'&&!G.skSet[1])G.skm[1][CHARS[i].id]=(Math.random()*SKN(CHARS[i].id))|0;G.scene='vs';G.sceneT=0;sfx('gha');}
+ if(G.phase===0){G.p1=i;if(G.play==='arcade'){startArcade();return;}if(G.mode==='cc')G.skm[0][CHARS[i].id]=0;G.phase=1;G.cur=i===0?1:0;}
+ else{G.p2=i;if(G.mode!=='2p'&&G.play!=='training'&&!G.skSet[1])G.skm[1][CHARS[i].id]=0;G.scene='vs';G.sceneT=0;sfx('gha');}
 }
 const HEXL=['POTENZA','VELOCITÀ','RAGGIO','DURABILITÀ','PRECISIONE','POTENZIALE'],RANK=['E','D','C','B','A'];
 function drawHex(def,cx,cy,R,col){
