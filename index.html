@@ -862,8 +862,11 @@ function simStep(){
  if(a.hp<=0&&G.scene==='fight')koFighter(a,b);else if(b.hp<=0&&G.scene==='fight')koFighter(b,a);
 }
 function matchUpdate(){
- if(!NETF.on&&anyEdge('Escape','KeyP')){G.paused=!G.paused;}
- if(G.paused){if(anyEdge('KeyQ'))toMenu();return;}
+ if(!NETF.on&&anyEdge('Escape','KeyP')){G.paused=!G.paused;G.psel=0;}
+ if(G.paused){
+  if(anyEdge('ArrowLeft','ArrowRight','KeyA','KeyD')){G.psel=G.psel?0:1;sfx('ok');}
+  if(CONFIRM()||anyEdge('NumpadEnter')){if(G.psel)toMenu();else G.paused=false;return;}
+  if(anyEdge('KeyQ'))toMenu();return;}
  if(G.play==='training'&&G.scene==='fight')trKeys();
  G.sceneT++;
  if(G.scene==='intro'){
@@ -1830,7 +1833,7 @@ function render0(){
    const L=['P1:  WASD muovi/salta/guardia   F leggero   G pesante   H speciale 1   S+H speciale 2   R stand   T Heat   V scatto','P2:  frecce muovi/salta/guardia   ,  leggero   .  pesante   /  speciale 1   ↓+/  speciale 2   ;  stand   \'  Heat   Shift scatto','Catena: leggero × 3 · leggero → pesante / speciale · Heat costa mezza barra','Stand ON: attacchi più forti e lunghi, ma consuma la barra stand. Guardia: tieni premuto giù/S.','Emanuele e Daniele: se sei colpito o in guardia con la barra stand PIENA e spenta, SCATTO = FUGA TEMPORALE (ti teletrasporti dietro, tempo fermo un attimo, stand a zero)','JOYSTICK:  croce/stick solo sinistra/destra · X salta · Cerchio leggero · Triangolo pesante · Quadrato stand (giù+Quadrato speciale 2) · L2 stand · L1 guardia · R1 Heat · R2 scatto','Esc / P / Options riprendi    Q / Triangolo esci al menu'];
    L.forEach((s,i)=>txt(s,W/2,184+i*27,18,'#ffe9b0','center',3,920));
    G.f.forEach((f,i)=>{const d=f.def;txt(d.name.split(' ')[0]+':   H  '+d.S1.name+(d.S2!==d.S1?'   ·   S+H  '+d.S2.name:'')+'   ·   T  '+d.G.name,W/2,380+i*26,18,i?'#ff9a9a':'#9fe6ff','center',3,920);});
-   btn(280,436,190,50,'RIPRENDI',true,()=>{G.paused=false;});btn(490,436,190,50,'MENU',false,toMenu);}
+   btn(280,436,190,50,'RIPRENDI',G.psel!==1,()=>{G.paused=false;});btn(490,436,190,50,'MENU',G.psel===1,toMenu);}
   if(sc==='result')drawResult();
  }
  if(musToast>0){ctx.save();ctx.globalAlpha=Math.min(1,musToast/20);ctx.fillStyle='rgba(8,5,18,.85)';ctx.fillRect(W-250,H-84,226,40);txt('MUSICA: '+(musOff?'OFF':'ON'),W-137,H-56,24,'#ffd678','center',4);ctx.restore();}
@@ -2262,7 +2265,7 @@ function pollPads(){
    want[0]=ax<-dz||b(14);want[1]=ax>dz||b(15);want[3]=inMatch?b(4):(ay>dz||b(13));   // in partita: solo L1 = guardia (giù non fa nulla); nei menu: giù
    want[2]=inMatch?b(0):(ay<-dz||b(12));          // in partita: X salta; nei menu: su
    if(inMatch){want[4]=b(1);want[5]=b(3);want[6]=b(2);want[7]=b(6);want[8]=b(5);want[9]=b(7);}   // R1 = Heat  // nei menu i tasti d'attacco non contano
-   if(inMatch){ex.Escape=b(9);ex.KeyQ=G.paused&&b(3);if(G.play==='training'){ex.Digit1=b(8);ex.Digit0=b(10)||b(11);}}
+   if(inMatch){ex.Escape=b(9);ex.KeyQ=G.paused&&b(3);ex.Enter=G.paused&&b(0);if(G.play==='training'){ex.Digit1=b(8);ex.Digit0=b(10)||b(11);}}
    else{ex.Escape=b(1)||b(3);ex.Enter=b(9)||b(0);ex.KeyQ=b(4);ex.KeyE=b(5);ex.KeyZ=b(6);ex.KeyC=b(7);}
     ex.KeyM=b(11);
   }
