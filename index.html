@@ -464,15 +464,15 @@ const CHARS=[
   S1:SP({name:'Pugno Veterano',dmg:68,st:10,ac:4,rc:22,reach:150,h:46,hs:20,bs:12,kb:7,push:5,adv:6,knock:true,cost:{sg:18}}),
   S2:SP({name:'Scatto Verde',multi:{n:7,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:24}}),
   G:{name:'THE VETERAN',style:'barrage',total:335,dur:155,reach:210}},
-{ id:'cleo_nile',spr:true,npc:true,locked:true,sp:'npc_cleo_nile',name:'CLEO NILE',role:'SCONOSCIUTA',standName:'—',
-  line:'',quote:'',
-  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+{ id:'cleo_nile',spr:true,npc:true,locked:true,sp:'npc_cleo_nile',name:'CLEO NILE',role:'STRATEGA',standName:"OCTOPUS'S GARDEN",
+  line:'Mente logistica del duo, sorella di Ramses.',quote:'',
+  stats:[4, 4, 5],hex:[4, 4, 5, 5, 5, 4],hp:1000,speed:3.6,jump:-13,
   look:LK({skin:'#e4b894',hair:'short',hc:'#d8b060',shirt:'#3a3a78',shirt2:'#4a4a90',sleeve:'#3a3a78',fore:'#3a3a78',pants:'#2e2e64',accent:'#d8b060'}),
   st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
   L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
-  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
-  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
-  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+  S1:SP({name:'Tentacle Bind',dmg:50,st:12,ac:5,rc:22,reach:230,h:40,hs:20,bs:12,kb:3,push:2,adv:4,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Drowning Vice',dmg:70,st:14,ac:5,rc:24,reach:200,h:50,hs:22,bs:14,kb:6,push:3,adv:3,knock:true,cost:{sg:22}}),
+  G:{name:'HOSTAGE GRIP',style:'barrage',total:335,dur:155,reach:230}},
 { id:'dante_ciclone',spr:true,npc:true,sp:'npc_dante_ciclone',name:'DANTE CICLONE',role:'PILOTA',standName:'NIGHT FLIGHT',
   line:'Pilota privato, ambizioso e arrogante.',quote:'La velocità è tutto.',
   stats:[3, 4, 4],hex:[3, 4, 4, 3, 4, 3],hp:1000,speed:3.6,jump:-13,
@@ -482,15 +482,15 @@ const CHARS=[
   S1:SP({name:'Arsenale Autoguidato',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,list:[{y:-62},{y:-100},{y:-138}],ox:34,vx:11,w:34,h:26,dmg:24,life:60,style:'slash',hs:15,kb:3},noHit:true,cost:{sg:18}}),
   S2:SP({name:'Sonic Boom',dmg:66,st:8,ac:4,rc:20,reach:210,h:36,hs:20,bs:12,kb:7,push:5,adv:9,knock:true,cost:{sg:18}}),
   G:{name:'NIGHT FLIGHT',style:'barrage',total:335,dur:155,reach:220}},
-{ id:'max_midnight',spr:true,npc:true,locked:true,sp:'npc_max_midnight',name:'MAX MIDNIGHT',role:'SCONOSCIUTO',standName:'—',
-  line:'',quote:'',
-  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+{ id:'max_midnight',spr:true,npc:true,sp:'npc_max_midnight',name:'MAX MIDNIGHT',role:'LEADER',standName:"AETHELRED",
+  line:'Arrogante, glaciale e spietato.',quote:'',
+  stats:[5, 5, 4],hex:[5, 5, 4, 5, 5, 4],hp:1000,speed:3.6,jump:-13,
   look:LK({skin:'#c99a74',hair:'curly',hc:'#2a2038',shirt:'#3a2a58',shirt2:'#4a3868',sleeve:'#3a2a58',fore:'#3a2a58',pants:'#2e2248',accent:'#e0b050'}),
-  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  st:{spr:'aethelred',style:'star',c1:'#6a3a9a',c2:'#e0b050',c3:'#3a1e5a',glow:'#b58cff'},
   L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
-  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
-  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
-  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+  S1:SP({name:'Sonic Echo',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,ox:46,y:-100,vx:12,w:56,h:80,dmg:56,life:70,style:'slash',hs:20,kb:7,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Chronos Overdrive',multi:{n:12,every:2},dmg:10,st:8,ac:24,rc:16,reach:120,h:70,hs:11,bs:7,kb:7,push:2,adv:3.5,heat:2,knock:true,cost:{sg:25}}),
+  G:{name:'STASIS FRAME',style:'timestop',total:300,dur:160,reach:230}},
 { id:'pery',spr:true,npc:true,sp:'npc_pery',name:'PERY',role:'PORTATRICE',standName:'VIP ROOM',
   line:'Il focus è sempre su di lei.',quote:'Catch-catch-catch-catch!',
   stats:[3, 4, 4],hex:[3, 4, 4, 3, 5, 3],hp:1000,speed:3.6,jump:-13,
@@ -509,24 +509,24 @@ const CHARS=[
   S1:SP({name:'Oceanic Pressure',kind:'cast',type:'point',st:16,ac:2,rc:20,proj:{at:16,ox:44,y:-92,vx:9,w:50,h:60,dmg:52,life:70,style:'slash',hs:20,kb:5,knock:true},noHit:true,cost:{sg:18}}),
   S2:SP({name:'Abyssal Crush',dmg:80,st:14,ac:5,rc:24,reach:130,h:50,hs:22,bs:14,kb:9,push:5,adv:5,knock:true,cost:{sg:22}}),
   G:{name:'ZERO FRICTION',style:'barrage',total:335,dur:155,reach:220}},
-{ id:'v',spr:true,npc:true,locked:true,sp:'npc_v',name:'V',role:'SCONOSCIUTA',standName:'—',
-  line:'',quote:'',
-  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+{ id:'v',spr:true,npc:true,sp:'npc_v',name:'V',role:'SICARIA',standName:"SILENT SHOUT",
+  line:'Sicaria dei Quattro Killer, fredda e impenetrabile.',quote:'',
+  stats:[4, 5, 4],hex:[4, 5, 4, 3, 5, 4],hp:1000,speed:3.6,jump:-13,
   look:LK({skin:'#d8a47e',hair:'long',hc:'#5a3422',shirt:'#14141a',shirt2:'#24242c',sleeve:'#14141a',fore:'#14141a',pants:'#14141a',accent:'#d8a850'}),
-  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  st:{spr:'silent_shout',style:'star',c1:'#2a2030',c2:'#d9a8ff',c3:'#14101c',glow:'#b44cff'},
   L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
-  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
-  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
-  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
-{ id:'viktor_kane',spr:true,npc:true,locked:true,sp:'npc_viktor_kane',name:'VIKTOR KANE',role:'SCONOSCIUTO',standName:'—',
-  line:'',quote:'',
+  S1:SP({name:'Silent Shot',kind:'cast',type:'point',st:12,ac:2,rc:18,proj:{at:12,ox:60,y:-96,vx:18,w:30,h:16,dmg:58,life:50,style:'slash',hs:14,kb:5,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Phantom Draw',dmg:48,st:5,ac:3,rc:16,reach:210,h:30,hs:16,bs:10,kb:5,push:3,adv:4,knock:true,cost:{sg:16}}),
+  G:{name:'TRIPLE BURST',style:'barrage',total:335,dur:155,reach:230}},
+{ id:'viktor_kane',spr:true,npc:true,sp:'npc_viktor_kane',name:'VIKTOR KANE',role:'KILLER',standName:"KARMA POLICE",
+  line:'Stratega freddo e calcolatore del cartello.',quote:'',
   stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
   look:LK({skin:'#e2b894',hair:'bald',hc:'#e8e8ec',shirt:'#5a2a6a',shirt2:'#6a3a7a',sleeve:'#5a2a6a',fore:'#5a2a6a',pants:'#4a2058',accent:'#e0b050'}),
-  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  st:{spr:'karma_police',style:'star',c1:'#7a2a3a',c2:'#ffd36a',c3:'#4a1a28',glow:'#c85cff'},
   L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
-  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
-  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
-  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+  S1:SP({name:'Frequency Jam',kind:'cast',type:'point',st:16,ac:2,rc:20,proj:{at:16,ox:50,y:-92,vx:9,w:60,h:70,dmg:44,life:70,style:'slash',hs:20,kb:4,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Green Screen',multi:{n:5,every:4},dmg:13,st:12,ac:18,rc:18,reach:150,h:70,hs:12,bs:8,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'TREND SETTER',style:'barrage',total:335,dur:155,reach:210}},
 { id:'vince_voodoo',spr:true,npc:true,sp:'npc_vince_voodoo',name:'VINCE VOODOO',role:'KILLER',standName:'HEAVY CONCRETE',
   line:'Killer spietato e stratega implacabile.',quote:'Un massacro calcolato.',
   stats:[5, 2, 3],hex:[5, 2, 3, 5, 3, 3],hp:1000,speed:3.0,jump:-13,
@@ -538,7 +538,7 @@ const CHARS=[
   G:{name:'EVENT HORIZON',style:'barrage',total:335,dur:155,reach:200}}
 ];
 CHARS[0].S2=CHARS[0].S1;
-{const ORD=['daniele','kevin','emanuele','favij','max_temper','simon','mike_show_sha','egildo','joker','ciccio','dexter','don_michele','jotaro','gioele','mavilia_grini','ronnie_vance','vince_voodoo','pery','dante_ciclone','ramses_nile','cleo_nile','max_midnight','v','viktor_kane'];const rk=d=>{const i=ORD.indexOf(d.id);return i<0?99:i;};CHARS.sort((a,b)=>rk(a)-rk(b));}
+{const ORD=['daniele','kevin','emanuele','favij','max_temper','simon','mike_show_sha','egildo','joker','ciccio','dexter','don_michele','jotaro','gioele','mavilia_grini','ronnie_vance','vince_voodoo','pery','dante_ciclone','ramses_nile','max_midnight','v','viktor_kane','cleo_nile'];const rk=d=>{const i=ORD.indexOf(d.id);return i<0?99:i;};CHARS.sort((a,b)=>rk(a)-rk(b));}
 // statistiche -> gioco (B = valore di riferimento)
 const HCM={emanuele:185,daniele:175,kevin:180,joker:190,jotaro:195,favij:178,gioele:180,max_temper:178,ronnie_vance:180,ciccio:180,dexter:178,egildo:175,simon:185,don_michele:182,mavilia_grini:168,mike_show_sha:180,cleo_nile:170,dante_ciclone:180,max_midnight:188,pery:176,ramses_nile:182,v:170,viktor_kane:176,vince_voodoo:184},HPX={emanuele:179,daniele:192,kevin:192,joker:192,jotaro:185,favij:185,gioele:185,max_temper:185,ronnie_vance:185,ciccio:185,dexter:185,egildo:185,simon:185,don_michele:185,mavilia_grini:185,mike_show_sha:185,cleo_nile:185,dante_ciclone:185,max_midnight:185,pery:185,ramses_nile:185,v:185,viktor_kane:185,vince_voodoo:185};
 CHARS.forEach(d=>{d.hs=(HCM[d.id]/185*179)/HPX[d.id];});
@@ -1438,7 +1438,7 @@ NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
 /* volti piccoli (schermata di selezione) */
 let NPCF=null;
 function npcFaces(){if(NPCF)return NPCF;NPCF={};fetch('npc/faces.json').then(r=>r.json()).then(d=>{for(const k in d){const im=new Image();im.src='data:image/png;base64,'+d[k];NPCF[k]=im;}}).catch(()=>{});return NPCF;}
-const NPCST=[{id:'vip_room',name:'VIP ROOM',owner:'pery'},{id:'night_flight',name:'NIGHT FLIGHT',owner:'dante_ciclone'},{id:'heavy_concrete',name:'HEAVY CONCRETE',owner:'vince_voodoo'},{id:'holy_diver',name:'HOLY DIVER',owner:'ramses_nile'},{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'},{id:'crazy_diamond',name:'CRAZY DIAMOND',owner:'simon'},{id:'the_veteran',name:'THE VETERAN',owner:'mike_show_sha'},{id:'zipper_lady',name:'ZIPPER LADY',owner:'mavilia_grini'},{id:'smoky_memory',name:'SMOKY MEMORY',owner:'egildo'},{id:'radio_maria',name:'RADIO MARIA',owner:'don_michele'}];
+const NPCST=[{id:'vip_room',name:'VIP ROOM',owner:'pery'},{id:'night_flight',name:'NIGHT FLIGHT',owner:'dante_ciclone'},{id:'heavy_concrete',name:'HEAVY CONCRETE',owner:'vince_voodoo'},{id:'holy_diver',name:'HOLY DIVER',owner:'ramses_nile'},{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'},{id:'crazy_diamond',name:'CRAZY DIAMOND',owner:'simon'},{id:'the_veteran',name:'THE VETERAN',owner:'mike_show_sha'},{id:'zipper_lady',name:'ZIPPER LADY',owner:'mavilia_grini'},{id:'smoky_memory',name:'SMOKY MEMORY',owner:'egildo'},{id:'radio_maria',name:'RADIO MARIA',owner:'don_michele'},{id:'silent_shout',name:'SILENT SHOUT',owner:'v'},{id:'aethelred',name:'AETHELRED',owner:'max_midnight'},{id:'karma_police',name:'KARMA POLICE',owner:'viktor_kane'}];
 /* pose per ogni sheet (indici dei frame) */
 const NPCR={
  cleo_nile:{idle:[0,1,2,3,2,1],walk:[4,5,6,7,8,9,10,11],pre:12,punch:13,punch2:14,cast:15,kick:16,heavyW:17,heavyS:16,dash:10,dashB:18,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,26,27],jump:28,ghaA:13,ghaB:14},
@@ -1469,6 +1469,9 @@ const NPCRIM={cleo_nile:'rgba(190,170,255,.7)',dante_ciclone:'rgba(255,210,150,.
 /* sequenze dei frame degli stand */
 const NPCSTC={
  vip_room:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[7,6,8,9,10,11,10,9]},
+ silent_shout:{idle:[0,1,2,3,2,1],atk:[4,5,6,7],bar:[8,9,10,11,10,9],dy:40},
+ aethelred:{idle:[0,1,2,1],atk:[4,5,6,7],bar:[8,9,10,11,10,9],k:1.08},
+ karma_police:{idle:[0,1,2,3,2,1],atk:[4,5,6,7],bar:[8,9,10,11,12,13,12,11]},
  night_flight:{idle:[0,1,2,1],atk:[0,3,4,5],bar:[4,5,6,5,4,3],k:.95},
  heavy_concrete:{idle:[0,1,0,1],atk:[2,3,4,5],bar:[2,3,6,4,3,6,4,5],k:.95},
  gioele_stand:{idle:[0,1,2,3,2,1],atk:[25,27,34,35],bar:[34,35,36,37,36,35]},
