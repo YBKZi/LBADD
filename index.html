@@ -2315,7 +2315,7 @@ function update(){
 const QS=new URLSearchParams(location.search),TEST_RELAY=QS.get('relay');
 let AUTOJOIN=(QS.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)||null;
 const LOB={st:'choose',sel:0,code:'',typed:'',msg:'',t0:0};
-const TURN_URL='';   // endpoint del Worker Cloudflare che genera le credenziali TURN (worker/turn-worker.js)
+const TURN_URL='https://stand-battle-turn.giani-emanuele18.workers.dev/';   // endpoint del Worker Cloudflare che genera le credenziali TURN (worker/turn-worker.js)
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:global.stun.twilio.com:3478'}];
 let ICE_DYN=null,TRTOK=0;
 function loadIce(){
