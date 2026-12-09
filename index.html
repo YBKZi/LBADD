@@ -457,11 +457,83 @@ const CHARS=[
   L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
   S1:SP({name:'Pugno Veterano',dmg:68,st:10,ac:4,rc:22,reach:150,h:46,hs:20,bs:12,kb:7,push:5,adv:6,knock:true,cost:{sg:18}}),
   S2:SP({name:'Scatto Verde',multi:{n:7,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:24}}),
-  G:{name:'THE VETERAN',style:'barrage',total:335,dur:155,reach:210}}
+  G:{name:'THE VETERAN',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'cleo_nile',spr:true,npc:true,locked:true,sp:'npc_cleo_nile',name:'CLEO NILE',role:'SCONOSCIUTA',standName:'—',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#e4b894',hair:'short',hc:'#d8b060',shirt:'#3a3a78',shirt2:'#4a4a90',sleeve:'#3a3a78',fore:'#3a3a78',pants:'#2e2e64',accent:'#d8b060'}),
+  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'dante_ciclone',spr:true,npc:true,locked:true,sp:'npc_dante_ciclone',name:'DANTE CICLONE',role:'PILOTA',standName:'NIGHT FLIGHT',
+  line:'Pilota privato, ambizioso e arrogante.',quote:'La velocità è tutto.',
+  stats:[4, 5, 4],hex:[4, 5, 4, 2, 4, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'short',hc:'#4a2a1a',shirt:'#f0f0f4',shirt2:'#d6d6de',sleeve:'#f0f0f4',fore:'#d8a47e',pants:'#3a3a4a',accent:'#e0b050'}),
+  st:{spr:'night_flight',style:'star',c1:'#3a8fd8',c2:'#bfe4ff',c3:'#1a4a8a',glow:'#6ac8ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Arsenale Autoguidato',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,list:[{y:-62},{y:-100},{y:-138}],ox:34,vx:11,w:34,h:26,dmg:24,life:60,style:'slash',hs:15,kb:3},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Sonic Boom',dmg:66,st:8,ac:4,rc:20,reach:210,h:36,hs:20,bs:12,kb:7,push:5,adv:9,knock:true,cost:{sg:18}}),
+  G:{name:'NIGHT FLIGHT',style:'barrage',total:335,dur:155,reach:220}},
+{ id:'max_midnight',spr:true,npc:true,locked:true,sp:'npc_max_midnight',name:'MAX MIDNIGHT',role:'SCONOSCIUTO',standName:'—',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#c99a74',hair:'curly',hc:'#2a2038',shirt:'#3a2a58',shirt2:'#4a3868',sleeve:'#3a2a58',fore:'#3a2a58',pants:'#2e2248',accent:'#e0b050'}),
+  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'pery',spr:true,npc:true,locked:true,sp:'npc_pery',name:'PERY',role:'PORTATRICE',standName:'VIP ROOM',
+  line:'Il focus è sempre su di lei.',quote:'Catch-catch-catch-catch!',
+  stats:[3, 4, 3],hex:[3, 4, 3, 3, 4, 4],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#e2b894',hair:'long',hc:'#2fb890',shirt:'#14141a',shirt2:'#24242c',sleeve:'#14141a',fore:'#e2b894',pants:'#14141a',accent:'#ff7ad0'}),
+  st:{spr:'vip_room',style:'star',c1:'#e0d4ee',c2:'#ff7ad0',c3:'#7a3aa8',glow:'#ff7ad0'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Hyper Lapse',dmg:70,st:8,ac:4,rc:20,reach:200,h:40,hs:20,bs:12,kb:7,push:5,adv:10,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Trend Setter',multi:{n:5,every:4},dmg:14,st:10,ac:18,rc:18,reach:150,h:70,hs:12,bs:8,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'MAIN CHARACTER',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'ramses_nile',spr:true,npc:true,locked:true,sp:'npc_ramses_nile',name:'RAMSES NILE',role:'ARCHEOLOGO',standName:'HOLY DIVER',
+  line:'Il Faraone degli Abissi.',quote:'Più in basso si va, più si resiste.',
+  stats:[4, 5, 3],hex:[4, 5, 3, 4, 3, 4],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'short',hc:'#6a4426',shirt:'#2a4a9a',shirt2:'#3a5aaa',sleeve:'#2a4a9a',fore:'#2a4a9a',pants:'#22408a',accent:'#e0b050'}),
+  st:{spr:'holy_diver',armor:true,style:'star',c1:'#2a4a9a',c2:'#e0b050',c3:'#142a5a',glow:'#6ac8ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Oceanic Pressure',kind:'cast',type:'point',st:16,ac:2,rc:20,proj:{at:16,ox:44,y:-92,vx:9,w:50,h:60,dmg:52,life:70,style:'slash',hs:20,kb:5,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Abyssal Crush',dmg:80,st:14,ac:5,rc:24,reach:130,h:50,hs:22,bs:14,kb:9,push:5,adv:5,knock:true,cost:{sg:22}}),
+  G:{name:'ZERO FRICTION',style:'barrage',total:335,dur:155,reach:220}},
+{ id:'v',spr:true,npc:true,locked:true,sp:'npc_v',name:'V',role:'SCONOSCIUTA',standName:'—',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'long',hc:'#5a3422',shirt:'#14141a',shirt2:'#24242c',sleeve:'#14141a',fore:'#14141a',pants:'#14141a',accent:'#d8a850'}),
+  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'viktor_kane',spr:true,npc:true,locked:true,sp:'npc_viktor_kane',name:'VIKTOR KANE',role:'SCONOSCIUTO',standName:'—',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#e2b894',hair:'bald',hc:'#e8e8ec',shirt:'#5a2a6a',shirt2:'#6a3a7a',sleeve:'#5a2a6a',fore:'#5a2a6a',pants:'#4a2058',accent:'#e0b050'}),
+  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Colpo',dmg:60,st:10,ac:4,rc:20,reach:160,h:40,hs:18,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Raffica',multi:{n:6,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:5,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'ULTIMA',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'vince_voodoo',spr:true,npc:true,locked:true,sp:'npc_vince_voodoo',name:'VINCE VOODOO',role:'KILLER',standName:'HEAVY CONCRETE',
+  line:'Killer spietato e stratega implacabile.',quote:'Un massacro calcolato.',
+  stats:[5, 2, 2],hex:[5, 2, 2, 5, 3, 3],hp:1000,speed:3.0,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'short',hc:'#d4d4da',shirt:'#6a3a44',shirt2:'#7a4a54',sleeve:'#6a3a44',fore:'#b8b8c4',pants:'#3a2a3a',accent:'#e0b050'}),
+  st:{spr:'heavy_concrete',style:'star',c1:'#a8a090',c2:'#c88a3a',c3:'#5a4a38',glow:'#ff4a3a'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Sledgehammer',dmg:92,st:16,ac:5,rc:26,reach:140,h:50,hs:24,bs:16,kb:10,push:5,adv:3,knock:true,cost:{sg:22}}),
+  S2:SP({name:'Brutal Weight',dmg:30,st:12,ac:6,rc:22,reach:120,h:60,hs:16,bs:10,kb:2,push:1,adv:2,cost:{sg:20}}),
+  G:{name:'EVENT HORIZON',style:'barrage',total:335,dur:155,reach:200}}
 ];
 CHARS[0].S2=CHARS[0].S1;
 // statistiche -> gioco (B = valore di riferimento)
-const HCM={emanuele:185,daniele:175,kevin:180,joker:190,jotaro:195,favij:178,gioele:180,max_temper:178,ronnie_vance:180,ciccio:180,dexter:178,egildo:175,simon:185,don_michele:182,mavilia_grini:168,mike_show_sha:180},HPX={emanuele:179,daniele:192,kevin:192,joker:192,jotaro:185,favij:185,gioele:185,max_temper:185,ronnie_vance:185,ciccio:185,dexter:185,egildo:185,simon:185,don_michele:185,mavilia_grini:185,mike_show_sha:185};
+const HCM={emanuele:185,daniele:175,kevin:180,joker:190,jotaro:195,favij:178,gioele:180,max_temper:178,ronnie_vance:180,ciccio:180,dexter:178,egildo:175,simon:185,don_michele:182,mavilia_grini:168,mike_show_sha:180,cleo_nile:170,dante_ciclone:180,max_midnight:188,pery:176,ramses_nile:182,v:170,viktor_kane:176,vince_voodoo:184},HPX={emanuele:179,daniele:192,kevin:192,joker:192,jotaro:185,favij:185,gioele:185,max_temper:185,ronnie_vance:185,ciccio:185,dexter:185,egildo:185,simon:185,don_michele:185,mavilia_grini:185,mike_show_sha:185,cleo_nile:185,dante_ciclone:185,max_midnight:185,pery:185,ramses_nile:185,v:185,viktor_kane:185,vince_voodoo:185};
 CHARS.forEach(d=>{d.hs=(HCM[d.id]/185*179)/HPX[d.id];});
 // l'esagono [potenza, velocità, raggio, durabilità, precisione, potenziale] è l'unica fonte delle statistiche:
 // i dati delle singole mosse danno solo la forma, qui vengono ricondotti a un riferimento comune e poi scalati dal grado
@@ -470,7 +542,10 @@ const sMoves=d=>[d.S1,d.S2].filter((m,i,a)=>m&&a.indexOf(m)===i);
 const nPow=d=>{const L=d.L.reduce((a,m)=>a+m.dmg,0)/d.L.length;return (L+d.H.dmg/2.6)/2;};
 const sPow=d=>{const v=sMoves(d).map(m=>m.proj?m.proj.dmg*(m.proj.list?m.proj.list.length:1):(m.dmg!=null?m.dmg*(m.multi?m.multi.n:1):null)).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;};
 const sRch=d=>{const v=sMoves(d).filter(m=>m.reach>0&&!m.proj).map(m=>m.reach);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;};
-const avgOf=f=>{const v=CHARS.map(f).filter(x=>x>0);return v.reduce((a,b)=>a+b,0)/v.length;};
+const NEWC=['cleo_nile','dante_ciclone','max_midnight','pery','ramses_nile','v','viktor_kane','vince_voodoo'];
+const UNL=(()=>{try{return JSON.parse(localStorage.getItem('sbUnl'))||[];}catch(e){return [];}})();CHARS.forEach(d=>{if(d.locked&&UNL.indexOf(d.id)>=0)d.locked=false;});
+function unlockChar(id,on){const d=CHARS.find(c=>c.id===id);if(!d)return false;d.locked=on===false;try{const u=new Set(UNL);if(d.locked)u.delete(id);else u.add(id);localStorage.setItem('sbUnl',JSON.stringify([...u]));}catch(e){}return true;}
+const avgOf=f=>{const v=CHARS.filter(d=>NEWC.indexOf(d.id)<0).map(f).filter(x=>x>0);return v.reduce((a,b)=>a+b,0)/v.length;};
 const REF_N=avgOf(nPow),REF_S=avgOf(sPow);
 CHARS.forEach(d=>{const h=d.hex;
  const pn=nPow(d),ps=sPow(d),sr=sRch(d);
@@ -887,6 +962,7 @@ function matchUpdate(){
 
 /* ---------------- SPRITE DI DANIELE (dalla scheda arcade) ---------------- */
 const SETS={};const SETOF=d=>SETS[(d&&d.sp)||'dan'];
+const SETF=f=>{const d=f.def,S=d.st;if(S&&S.armor&&(f.standOn||(f.state==='atk'&&f.atk&&f.atk.stand))){const Z=SETS['npc_'+S.spr];if(Z&&Z.img.complete&&Z.img.naturalWidth>0)return Z;}return SETOF(d);};
 const sprOK=d=>{const Z=SETOF(d);return !!Z&&Z.img.complete&&Z.img.naturalWidth>0;};
 function mkLift(Z,gm){try{const im=Z.img,c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
  const id=x.getImageData(0,0,c.width,c.height),d=id.data;
@@ -906,7 +982,7 @@ function drawSprAt(key,x,y,sc,mirror,d){
 const eo=k=>1-(1-k)*(1-k);
 const STZ=[1,1.2,1.4,1.35,1.3,1.12];let _zs=1;
 function drawSpriteChar(f){
- const Z=SETOF(f.def),key=Z.pose(f),m=Z.meta[key],S=(Z.sps[key]||1)*(f.def.hs||1)*_zs,st=f.state,A=f.atk,face=f.face;
+ const Z=SETF(f),key=Z.pose(f),m=Z.meta[key],S=(Z.sps[key]||1)*(f.def.hs||1)*_zs,st=f.state,A=f.atk,face=f.face;
  if(f._pf!==G.t){f._pf=G.t;if(f._cur!==key){f._prev=f._cur;f._cur=key;f._ct=0;}else f._ct++;}
  let ox=0,rot=0,sx=1,sy=1,bob=0;
  const air=f.y<GROUND-3;
@@ -951,7 +1027,7 @@ const RL={
  ema:{idle:[5,6,7,6],walk:[8,9,10,11,12,13,14],pre:16,punch:18,punch2:19,cast:28,kick:31,heavyW:17,heavyS:27,dash:31,dashB:14,block:22,guard:22,hit:25,knockAir:30,knockGround:34,ko:36,getup:[35,33,29],jump:24,ghaA:28,ghaB:27},
  joker:{idle:[5,6,7,8,9,8,7,6],walk:[13,14,15,16,17,18,19,20],pre:21,punch:24,punch2:25,cast:30,kick:31,heavyW:29,heavyS:31,dash:31,dashB:19,block:23,guard:22,hit:33,knockAir:35,knockGround:32,ko:37,getup:[36,34,22],jump:28,ghaA:30,ghaB:31}};
 function poseR(f){
- const R=SETOF(f.def).R,F=k=>'f'+k,st=f.state,m=f.atk,g=f.y>=GROUND-1;
+ const R=SETF(f).R,F=k=>'f'+k,st=f.state,m=f.atk,g=f.y>=GROUND-1;
  if(st==='atk'&&m){
   if(m.kind==='gha')return F(m.style==='roulette'?R.ghaA:(f.at%10<5?R.ghaA:R.ghaB));
   if(m.st>=9&&f.at<m.st*.32)return F(R.pre);
@@ -1259,6 +1335,7 @@ function drawStandBody(x,y,face,ext,S,t,barrage,alpha){
 }
 function drawStand(f,front){
  const S=f.def.st,m=f.atk,cineA=f.state==='cine'&&G.cine&&G.cine.a===f;
+ if(S.armor)return;
  const sAtk=f.state==='atk'&&m&&(m.stand||f.standOn);
  if(f.state==='ko'||f.state==='knock'||f.state==='getup')return;
  const vis=f.standOn||sAtk||cineA;if(!vis)return;
@@ -1324,7 +1401,7 @@ const bgC=document.createElement('canvas');bgC.width=W;bgC.height=H;
  g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,GROUND-8,W,2);
 })();
 /* ---------------- LOCATION ---------------- */
-const SKS={daniele:['dan','dan4','dan3','dan2'],kevin:['kev','kev4','kev3','kev2'],joker:['joker','joker2'],emanuele:['ema','ema3','ema2'],ronnie_vance:['npc_ronnie_vance','npc_ronnie_vance_stagione_4']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
+const SKS={daniele:['dan','dan4','dan3','dan2'],kevin:['kev','kev4','kev3','kev2'],joker:['joker','joker2'],emanuele:['ema','ema3','ema2'],jotaro:['npc_jotaro','npc_jotaro_stardust'],ronnie_vance:['npc_ronnie_vance','npc_ronnie_vance_stagione_4']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
 /* PERSONAGGI EXTRA: sprite in npc/<id>.json, caricati a richiesta con loadNpc(id); stand con loadStand(chiave) */
 const NPC=[['egildo','EGILDO SPADA'],['simon','SIMON GRACE'],['don_michele','DON MICHELE'],['mavilia_grini','MAVILIA GRINI'],['mike_show_sha','MIKESHOWSHA']].map(a=>({id:a[0],name:a[1],sel:false}));
 /* schede fornite dall'utente (hex: potenza, velocità, raggio, durabilità, precisione, potenziale; A=5 … E=1) */
@@ -1353,9 +1430,19 @@ NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
 /* volti piccoli (schermata di selezione) */
 let NPCF=null;
 function npcFaces(){if(NPCF)return NPCF;NPCF={};fetch('npc/faces.json').then(r=>r.json()).then(d=>{for(const k in d){const im=new Image();im.src='data:image/png;base64,'+d[k];NPCF[k]=im;}}).catch(()=>{});return NPCF;}
-const NPCST=[{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'},{id:'crazy_diamond',name:'CRAZY DIAMOND',owner:'simon'},{id:'the_veteran',name:'THE VETERAN',owner:'mike_show_sha'},{id:'zipper_lady',name:'ZIPPER LADY',owner:'mavilia_grini'},{id:'smoky_memory',name:'SMOKY MEMORY',owner:'egildo'},{id:'radio_maria',name:'RADIO MARIA',owner:'don_michele'}];
+const NPCST=[{id:'vip_room',name:'VIP ROOM',owner:'pery'},{id:'night_flight',name:'NIGHT FLIGHT',owner:'dante_ciclone'},{id:'heavy_concrete',name:'HEAVY CONCRETE',owner:'vince_voodoo'},{id:'holy_diver',name:'HOLY DIVER',owner:'ramses_nile'},{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'},{id:'crazy_diamond',name:'CRAZY DIAMOND',owner:'simon'},{id:'the_veteran',name:'THE VETERAN',owner:'mike_show_sha'},{id:'zipper_lady',name:'ZIPPER LADY',owner:'mavilia_grini'},{id:'smoky_memory',name:'SMOKY MEMORY',owner:'egildo'},{id:'radio_maria',name:'RADIO MARIA',owner:'don_michele'}];
 /* pose per ogni sheet (indici dei frame) */
 const NPCR={
+ cleo_nile:{idle:[0,1,2,3,2,1],walk:[4,5,6,7,8,9,10,11],pre:12,punch:13,punch2:14,cast:15,kick:16,heavyW:17,heavyS:16,dash:10,dashB:18,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,26,27],jump:28,ghaA:13,ghaB:14},
+ dante_ciclone:{idle:[0,1,0,1],walk:[2,3,4,5,6,7,8],pre:1,punch:9,punch2:10,cast:11,kick:12,heavyW:13,heavyS:14,dash:15,dashB:16,block:17,guard:17,hit:18,knockAir:19,knockGround:20,ko:21,getup:[22,20,23],jump:24,ghaA:11,ghaB:25},
+ max_midnight:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:11,heavyS:16,dash:17,dashB:18,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,26,27],jump:28,ghaA:12,ghaB:13},
+ pery:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:13,kick:14,heavyW:15,heavyS:16,dash:17,dashB:18,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,23,26],jump:27,ghaA:12,ghaB:13},
+ ramses_nile:{idle:[0,1,2,1],walk:[3,4,5,6,7],pre:2,punch:8,punch2:9,cast:9,kick:10,heavyW:11,heavyS:12,dash:13,dashB:14,block:15,guard:16,hit:15,knockAir:17,knockGround:18,ko:19,getup:[20,21,22],jump:23,ghaA:24,ghaB:9},
+ v:{idle:[0,1,0,1],walk:[2,3,4,5,6,7,8,9],pre:10,punch:11,punch2:12,cast:13,kick:14,heavyW:10,heavyS:15,dash:6,dashB:16,block:17,guard:18,hit:19,knockAir:20,knockGround:21,ko:22,getup:[23,21,24],jump:25,ghaA:26,ghaB:27},
+ viktor_kane:{idle:[0,1],walk:[2,3,4,5,6,7,8],pre:9,punch:10,punch2:11,cast:12,kick:13,heavyW:14,heavyS:15,dash:16,dashB:17,block:18,guard:19,hit:20,knockAir:21,knockGround:22,ko:23,getup:[24,25,26],jump:27,ghaA:15,ghaB:12},
+ vince_voodoo:{idle:[0,1,2,1],walk:[3,4,5,6,7],pre:8,punch:9,punch2:10,cast:11,kick:12,heavyW:13,heavyS:14,dash:15,dashB:16,block:17,guard:18,hit:19,knockAir:20,knockGround:21,ko:22,getup:[23,24,25],jump:26,ghaA:14,ghaB:10},
+ jotaro_stardust:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:12,ghaB:13},
+ holy_diver:{idle:[0,1,0,1],walk:[2,3,4,5,6,7,8,9],pre:10,punch:11,punch2:12,cast:13,kick:14,heavyW:0,heavyS:15,dash:16,dashB:17,block:18,guard:19,hit:20,knockAir:21,knockGround:22,ko:23,getup:[24,25,26],jump:27,ghaA:15,ghaB:28},
  favij:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:14,punch2:15,cast:24,kick:27,heavyW:25,heavyS:23,dash:16,dashB:18,block:21,guard:20,hit:26,knockAir:29,knockGround:36,ko:38,getup:[37,33,35],jump:28,ghaA:24,ghaB:23},
  gioele:{idle:[0,1,2,3,4,3,2,1],walk:[5,6,7,8,9,10,11,12,13,14],pre:15,punch:20,punch2:22,cast:31,kick:46,heavyW:35,heavyS:34,dash:24,dashB:27,block:28,guard:28,hit:49,knockAir:51,knockGround:55,ko:57,getup:[56,54,53],jump:44,ghaA:31,ghaB:33},
  max_temper:{idle:[0,1,2,3,4,3,2,1],walk:[5,6,7,8,9,10],pre:14,punch:16,punch2:17,cast:22,kick:24,heavyW:21,heavyS:23,dash:34,dashB:35,block:37,guard:38,hit:41,knockAir:43,knockGround:52,ko:54,getup:[53,49,45],jump:47,ghaA:22,ghaB:23},
@@ -1370,9 +1457,12 @@ const NPCR={
  mavilia_grini:{idle:[0,1,2,3,4,5,4,3,2,1],walk:[12,13,14,15,16,17,18],pre:21,punch:26,punch2:28,cast:10,kick:38,heavyW:36,heavyS:37,dash:40,dashB:31,block:35,guard:33,hit:46,knockAir:48,knockGround:52,ko:54,getup:[52,50,51],jump:30,ghaA:26,ghaB:28},
  mike_show_sha:{idle:[0,1,2,3,4,5,6,5,4,3,2,1],walk:[10,11,12,13,14,15,16,17],pre:18,punch:26,punch2:27,cast:26,kick:31,heavyW:29,heavyS:31,dash:35,dashB:37,block:20,guard:19,hit:52,knockAir:55,knockGround:56,ko:58,getup:[57,44,50],jump:39,ghaA:26,ghaB:27}
 };
-const NPCRIM={favij:'rgba(200,130,255,.7)',gioele:'rgba(255,205,130,.7)',max_temper:'rgba(255,175,120,.7)',ronnie_vance:'rgba(255,205,150,.7)',ronnie_vance_stagione_4:'rgba(255,205,150,.7)',ciccio:'rgba(255,225,120,.7)',jotaro:'rgba(205,195,255,.75)',dexter:'rgba(140,255,175,.7)',egildo:'rgba(170,175,255,.7)',simon:'rgba(255,175,205,.7)',don_michele:'rgba(255,225,130,.7)',mavilia_grini:'rgba(255,130,120,.7)',mike_show_sha:'rgba(255,205,150,.7)'};
+const NPCRIM={cleo_nile:'rgba(190,170,255,.7)',dante_ciclone:'rgba(255,210,150,.7)',max_midnight:'rgba(200,150,255,.7)',pery:'rgba(120,255,200,.7)',ramses_nile:'rgba(140,190,255,.7)',v:'rgba(255,200,140,.7)',viktor_kane:'rgba(255,215,130,.7)',vince_voodoo:'rgba(255,170,140,.7)',jotaro_stardust:'rgba(205,195,255,.75)',holy_diver:'rgba(150,215,255,.75)',favij:'rgba(200,130,255,.7)',gioele:'rgba(255,205,130,.7)',max_temper:'rgba(255,175,120,.7)',ronnie_vance:'rgba(255,205,150,.7)',ronnie_vance_stagione_4:'rgba(255,205,150,.7)',ciccio:'rgba(255,225,120,.7)',jotaro:'rgba(205,195,255,.75)',dexter:'rgba(140,255,175,.7)',egildo:'rgba(170,175,255,.7)',simon:'rgba(255,175,205,.7)',don_michele:'rgba(255,225,130,.7)',mavilia_grini:'rgba(255,130,120,.7)',mike_show_sha:'rgba(255,205,150,.7)'};
 /* sequenze dei frame degli stand */
 const NPCSTC={
+ vip_room:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[7,6,8,9,10,11,10,9],dy:40},
+ night_flight:{idle:[0,1,2,1],atk:[0,3,4,5],bar:[4,5,6,5,4,3],dy:40},
+ heavy_concrete:{idle:[0,1,0,1],atk:[2,3,4,5],bar:[2,3,6,4,3,6,4,5]},
  gioele_stand:{idle:[0,1,2,3,2,1],atk:[25,27,34,35],bar:[34,35,36,37,36,35]},
  chromatic_vanguard:{idle:[0,1,2,3,2,1],atk:[26,29,30,31],bar:[29,30,37,31,38,30,40]},
  free_bird:{idle:[5,6,7,8,7,6],atk:[21,24,25,26],bar:[25,26,27,26,25,24],dy:80},
@@ -1392,9 +1482,9 @@ function loadNpc(id){return npcFetch(id,d=>{const k='npc_'+id;if(!SETS[k]){const
  SETS[k]={img:im,meta:d.m,sps:Object.assign({},SZF[id]),rim:NPCRIM[id]||'rgba(255,255,255,.5)',port,K:R?{idle:'f'+R.idle[0],atk:'f'+R.punch}:{idle:'f0',atk:'f0'},noFade:true,pose:R?poseR:undefined,R};}return SETS[k];});}
 function loadStand(key){return npcFetch(key,d=>{if(!STS[key]){const im=new Image();im.src='data:image/png;base64,'+d.a;const m={};for(const n in d.m){const o=d.m[n];m[+n.slice(1)]={x:o.x,y:o.y,w:o.w,h:o.h,ax:o.px};}STS[key]=Object.assign({img:im,m,sz:SZS[key]},NPCSTC[key]);}return STS[key];});}
 const SETLD=k=>{const Z=SETS[k];return !!Z&&Z.img.complete&&Z.img.naturalWidth>0;};
-function charReady(i){const d=CHARS[i];if(!d||!d.npc)return true;const ks=SKS[d.id]||[d.sp];if(!ks.every(SETLD))return false;const Q=STS[d.st.spr];return !!Q&&Q.img.complete&&Q.img.naturalWidth>0;}
-function ensureChar(i){const d=CHARS[i];if(!d||!d.npc)return Promise.resolve();const ks=SKS[d.id]||[d.sp];return Promise.all(ks.map(k=>loadNpc(k.slice(4))).concat([loadStand(d.st.spr)])).catch(()=>{});}
-let _pf=0;function prefetchChars(){if(_pf)return;_pf=1;let p=Promise.resolve();CHARS.forEach((d,i)=>{if(d.npc)p=p.then(()=>ensureChar(i));});}
+function charReady(i){const d=CHARS[i];if(!d||!d.npc)return true;const ks=SKS[d.id]||[d.sp];if(!ks.every(SETLD))return false;if(!d.st.spr)return true;if(d.st.armor)return SETLD('npc_'+d.st.spr);const Q=STS[d.st.spr];return !!Q&&Q.img.complete&&Q.img.naturalWidth>0;}
+function ensureChar(i){const d=CHARS[i];if(!d||!d.npc)return Promise.resolve();const ks=SKS[d.id]||[d.sp];return Promise.all(ks.map(k=>loadNpc(k.slice(4))).concat(!d.st.spr?[]:d.st.armor?[loadNpc(d.st.spr)]:[loadStand(d.st.spr)])).catch(()=>{});}
+let _pf=0;function prefetchChars(){if(_pf)return;_pf=1;let p=Promise.resolve();CHARS.forEach((d,i)=>{if(d.npc&&!d.locked)p=p.then(()=>ensureChar(i));});}
 function defOf(i,k){const d=CHARS[i];k=k|0;if(!d||!SKS[d.id]||!k)return d;const key=i+'_'+k;return SKD[key]||(SKD[key]=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{sp:SKS[d.id][k],skin:k,base:i}));}
 const SK=(s,i)=>(G.skm[s][CHARS[i].id]|0)%SKN(CHARS[i].id);
 function PD(s){const p=s?G.p2:G.p1;let k=SK(s,p);if(s===1&&G.p1===G.p2&&SKS[CHARS[p].id]&&SK(0,p)===k)k=(k+1)%SKN(CHARS[p].id);return defOf(p,k);}
@@ -2086,7 +2176,7 @@ function onlineReselect(){
  NETF.live=false;NETF.myPick=-1;NETF.peerPick=-1;NETF.peerCur=-1;NETF._sc=-9;NETF.last=null;
  G.scene='select';G.phase=NETF.host?0:1;G.cur=NETF.host?G.p1:G.p2;G.cine=null;G.banner=null;G.paused=false;G.sub=null;
 }
-const SELC=5;
+const SELC=6;
 function selMove(d){const n=CHARS.length+1,c=G.cur%SELC,R=Math.ceil(n/SELC);let r=(G.cur/SELC)|0;for(let t=0;t<R;t++){r=(r+d+R)%R;if(r*SELC+c<n){G.cur=r*SELC+c;return;}}}
 function selectUpdate(){
  const lk=NETF.on&&NETF.myPick>=0;
@@ -2105,8 +2195,9 @@ function selectUpdate(){
  if(anyEdge('Escape')){if(NETF.on){netLeave('Partita annullata');return;}if(G.phase===1)G.phase=0;else G.scene=G.play==='vs'&&!NETF.on?'vsopt':'menu';}
 }
 function pick(i){
+ if(i<CHARS.length&&CHARS[i].locked){sfx('block');return;}
  sfx('ui');
- if(i>=CHARS.length){const pool=CHARS.map((d,k)=>k).filter(charReady);i=pool[(Math.random()*pool.length)|0];const sd=NETF.on?(NETF.host?0:1):skinSide(),id=CHARS[i].id;if(SKS[id]&&!(NETF.on&&NETF.myPick>=0)){G.skm[sd][id]=(Math.random()*SKN(id))|0;G.skSet[sd]=1;}G.cur=i;}
+ if(i>=CHARS.length){const pool=CHARS.map((d,k)=>k).filter(k=>charReady(k)&&!CHARS[k].locked);i=pool[(Math.random()*pool.length)|0];const sd=NETF.on?(NETF.host?0:1):skinSide(),id=CHARS[i].id;if(SKS[id]&&!(NETF.on&&NETF.myPick>=0)){G.skm[sd][id]=(Math.random()*SKN(id))|0;G.skSet[sd]=1;}G.cur=i;}
  if(!charReady(i)){ensureChar(i);return;}
  if(NETF.on){onlinePick(i);return;}
  if(G.phase===0){G.p1=i;if(G.play==='arcade'){startArcade();return;}if(G.mode==='cc')G.skm[0][CHARS[i].id]=(Math.random()*SKN(CHARS[i].id))|0;G.phase=1;G.cur=i===0?1:0;}
@@ -2157,15 +2248,16 @@ function drawSelect0(){
  HOT=[];bgMenu();
  const p0=G.phase===0,c0='#7fe0ff',c1='#ff8a8a';
  txt(G.play==='arcade'?'SOPRAVVIVENZA: SCEGLI IL TUO PERSONAGGIO':G.play==='training'?(p0?'ALLENAMENTO: SCEGLI':'SCEGLI IL MANICHINO'):G.mode==='cc'?(p0?'CPU 1: SCEGLI':'CPU 2: SCEGLI'):p0?'PLAYER 1: SCEGLI':(G.mode==='cpu'?'AVVERSARIO CPU: SCEGLI':'PLAYER 2: SCEGLI'),W/2,48,44,p0?c0:c1,'center',6);
- const on=NETF.on;let L,R,pv=-1;const dc=(sd,i)=>i>=0&&i<CHARS.length?defOf(i,SK(sd,i)):null;
+ const on=NETF.on;let L,R,pv=-1;const dc=(sd,i)=>i>=0&&i<CHARS.length&&!CHARS[i].locked?defOf(i,SK(sd,i)):null;
  if(on){pv=NETF.peerPick>=0?NETF.peerPick:NETF.peerCur;const mi=NETF.myPick>=0?NETF.myPick:G.cur,mC=dc(NETF.host?0:1,mi),pC=pv>=0?dc(NETF.host?1:0,pv):null;L=NETF.host?mC:pC;R=NETF.host?pC:mC;}
  else{L=p0?dc(0,G.cur):PD(0);R=p0?null:dc(1,G.cur);}
  panel(L,20,58,250,440,c0,G.mode==='cc'?'CPU':'1P',false);
  panel(R,690,58,250,440,c1,G.play==='training'?'DUMMY':G.mode!=='2p'?'CPU':'2P',true);
+ if(!on&&G.cur<CHARS.length&&CHARS[G.cur].locked){const lx=p0?145:815;txt('BLOCCATO',lx,290,22,'#ffd678','center',4);}
  if(on){const pk=NETF.peerPick>=0,col=pk?'#8dff9a':'#ffd678',lab=pk?'HA SCELTO':'STA SCEGLIENDO';
   if(NETF.host)txt(lab,704,58+60,15,col,'left',3);else txt(lab,256,58+60,15,col,'right',3);
   const mk=NETF.myPick>=0;if(mk){if(NETF.host)txt('HAI SCELTO',256,58+60,15,'#8dff9a','right',3);else txt('HAI SCELTO',704,58+60,15,'#8dff9a','left',3);}}
- {const F=npcFaces(),n=CHARS.length,cols=SELC,tw=74,th=84,gx0=280,gy0=66,gxp=7.5,gyp=8,sd=NETF.on?(NETF.host?0:1):skinSide();prefetchChars();
+ {const F=npcFaces(),n=CHARS.length,cols=SELC,tw=64,th=68,gx0=276,gy0=64,gxp=5,gyp=4,sd=NETF.on?(NETF.host?0:1):skinSide();prefetchChars();
   const face=(im,gx,gy,dim)=>{if(!(im&&im.complete&&im.naturalWidth))return;ctx.save();ctx.beginPath();ctx.rect(gx+2,gy+2,tw-4,th-24);ctx.clip();try{ctx.filter=dim;}catch(e){}
    const r=Math.min((tw-8)/im.naturalWidth,(th-26)/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;ctx.drawImage(im,gx+tw/2-w/2,gy+2+(th-24)/2-h/2,w,h);try{ctx.filter='none';}catch(e){}ctx.restore();};
   for(let sl=0;sl<n+1;sl++){
@@ -2179,11 +2271,13 @@ function drawSelect0(){
    HOT.push({x:gx,y:gy,w:tw,h:th,fn:()=>{if(NETF.on&&NETF.myPick>=0)return;G.cur=i;pick(i);}});
    ctx.fillStyle=sel?'rgba(50,30,84,.95)':'rgba(12,8,26,.88)';ctx.fillRect(gx,gy,tw,th);
    ctx.save();ctx.beginPath();ctx.rect(gx+2,gy+2,tw-4,th-24);ctx.clip();ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(gx,gy,tw,th);ctx.restore();
-   if(rdy&&portOK(d)){ctx.save();ctx.beginPath();ctx.rect(gx+2,gy+2,tw-4,th-24);ctx.clip();drawFace(ctx,d,gx+tw/2,gy+2+(th-24)/2,tw-8,th-26,false);ctx.restore();}
+   if(d.locked)face(F[d.id],gx,gy,'brightness(0) opacity(.85)');
+   else if(rdy&&portOK(d)){ctx.save();ctx.beginPath();ctx.rect(gx+2,gy+2,tw-4,th-24);ctx.clip();drawFace(ctx,d,gx+tw/2,gy+2+(th-24)/2,tw-8,th-26,false);ctx.restore();}
    else face(F[d.id],gx,gy,'grayscale(.6) brightness(.7)');
    ctx.strokeStyle=sel?(p0?c0:c1):'rgba(255,214,120,.35)';ctx.lineWidth=sel?(G.t%30<15?5:3):2;ctx.strokeRect(gx,gy,tw,th);
-   txt(d.id==='don_michele'?d.name:d.name.split(' ')[0],gx+tw/2,gy+th-7,14,'#fff','center',3,tw-6);
-   if(SKS[d.id]&&sel&&skinOK()){HOT.push({x:gx,y:gy,w:30,h:26,fn:()=>skinStep(-1)});HOT.push({x:gx+tw-30,y:gy,w:30,h:26,fn:()=>skinStep(1)});txt('◀',gx+12,gy+19,16,'#ffd678','center',3);txt('▶',gx+tw-12,gy+19,16,'#ffd678','center',3);txt((sk|0)+1+'/'+SKN(d.id),gx+tw/2,gy+19,14,'#ffd678','center',3);}
+   if(d.locked){const lx=gx+tw/2,ly=gy+(th-24)/2+2;ctx.save();ctx.fillStyle='#ffd678';ctx.strokeStyle='#ffd678';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(lx,ly-5,7,Math.PI,0);ctx.stroke();ctx.fillRect(lx-10,ly-5,20,15);ctx.fillStyle='#0b0712';ctx.fillRect(lx-2,ly,4,6);ctx.restore();txt('???',gx+tw/2,gy+th-7,14,'rgba(255,255,255,.55)','center',3,tw-6);}
+   else txt(d.id==='don_michele'?d.name:d.name.split(' ')[0],gx+tw/2,gy+th-7,14,'#fff','center',3,tw-6);
+   if(SKS[d.id]&&sel&&skinOK()&&!d.locked){HOT.push({x:gx,y:gy,w:30,h:26,fn:()=>skinStep(-1)});HOT.push({x:gx+tw-30,y:gy,w:30,h:26,fn:()=>skinStep(1)});txt('◀',gx+12,gy+19,16,'#ffd678','center',3);txt('▶',gx+tw-12,gy+19,16,'#ffd678','center',3);txt((sk|0)+1+'/'+SKN(d.id),gx+tw/2,gy+19,14,'#ffd678','center',3);}
    if(!on&&!p0&&G.p1===i)txt('1P',gx+tw-5,gy+20,16,c0,'right',3);
    if(on&&pv===i){const pc=NETF.host?c1:c0;ctx.save();ctx.globalAlpha=NETF.peerPick>=0?1:(.55+.35*Math.sin(G.t*.2));ctx.strokeStyle=pc;ctx.lineWidth=3;ctx.strokeRect(gx+4,gy+4,tw-8,th-8);ctx.restore();txt(NETF.host?'2P':'1P',gx+7,gy+22,16,pc,'left',3);}
   }
@@ -2536,7 +2630,7 @@ function frame(now){
  while(acc>=1000/60){acc-=1000/60;update();}
  render();requestAnimationFrame(frame);
 }
-window.__sb={netHost,netJoin,buildSnap,tryGHA,effMove,NPC,loadNpc,charReady,ensureChar,STS,AC:()=>AC,vo,VL,VO,SETS,SETOF,NETF,LOB,netHost,netJoin,netLeave,TR:()=>TR,fxTimeStop,sfx,SFX,fxDust,tsd:()=>!!TSD,rain:()=>!!RAINN,mst:()=>[!!AC&&AC.state,!!musBuf,!!musSrc,musGain?+musGain.gain.value.toFixed(2):null],G,update,render,CHARS,startMatch,GROUND,keys,MUS,pressedQ:()=>pressedQ};
+window.__sb={unlock:unlockChar,netHost,netJoin,buildSnap,tryGHA,effMove,NPC,loadNpc,charReady,ensureChar,STS,AC:()=>AC,vo,VL,VO,SETS,SETOF,NETF,LOB,netHost,netJoin,netLeave,TR:()=>TR,fxTimeStop,sfx,SFX,fxDust,tsd:()=>!!TSD,rain:()=>!!RAINN,mst:()=>[!!AC&&AC.state,!!musBuf,!!musSrc,musGain?+musGain.gain.value.toFixed(2):null],G,update,render,CHARS,startMatch,GROUND,keys,MUS,pressedQ:()=>pressedQ};
 applyOpt();
 requestAnimationFrame(frame);
 })();
