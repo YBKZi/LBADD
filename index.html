@@ -230,7 +230,7 @@ function musWA(on){ // musica via WebAudio (loop)
  return true;
 }
 function musicTick(){
- const want=['title','menu','select','lobby','opts','arcmap','dialog','arcend'].includes(G.scene)&&!document.hidden&&!musOff;
+ const want=['title','menu','vsopt','select','lobby','opts','arcmap','dialog','arcend'].includes(G.scene)&&!document.hidden&&!musOff;
  const target=want?.7*OPT.mus/7:0;
  musVol+= (target>musVol?.02:-.04);
  if(Math.abs(target-musVol)<.03)musVol=target;
@@ -2232,9 +2232,9 @@ function panel(def,x,y,w,h,col,tag,mirror){
  sx();tx.font=`500 13px ${FONT}`;tx.fillStyle='#b8aacb';tx.textAlign='center';
  wrapText(def.line,x+w/2,y+414,w-28,16);
 }
-function stageStep(d){if(NETF.guest)return;G.stage=((G.stage||0)+d+7)%7;sfx('ui');}
+function stageStep(d){G.stage=((G.stage||0)+d+7)%7;sfx('ui');if(NETF.guest){NETF._stl=G.t;try{TR&&TR.send({t:'stg',s:G.stage});}catch(e){}}}
 function drawStagePick(){
- const x=335,y=446,w=290,h=58,st=STAGES[G.stage||0],lock=NETF.guest;
+ const x=335,y=446,w=290,h=58,st=STAGES[G.stage||0],lock=false;
  ctx.fillStyle='rgba(12,8,26,.9)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=lock?'rgba(255,214,120,.25)':'rgba(255,214,120,.6)';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
  const tx0=x+40,ty0=y+7;
  if((G.stage||0)<6){const sb=stageBG(G.stage||0);ctx.drawImage(sb.th||sb,tx0,ty0,80,45);}else{ctx.fillStyle='#1a1030';ctx.fillRect(tx0,ty0,80,45);txt('?',tx0+40,ty0+36,34,'#ffd678','center',3);}
@@ -2243,7 +2243,7 @@ function drawStagePick(){
  if(!lock){HOT.push({x,y,w:36,h,fn:()=>stageStep(-1)});HOT.push({x:x+w-36,y,w:36,h,fn:()=>stageStep(1)});
   txt('◀',x+18,y+38,24,'#ffd678','center',3);txt('▶',x+w-18,y+38,24,'#ffd678','center',3);}
 }
-function drawSelect(){drawSelect0();if(NETF.on){txt(NETF.myPick>=0?(NETF.peerPick>=0?'PRONTI...':'IN ATTESA DELL\'AVVERSARIO...'):(NETF.host?'SCEGLI IL TUO PERSONAGGIO · Q/E · L1/R1 LOCATION':'SCEGLI IL TUO PERSONAGGIO'),W/2,526,20,'#ffe9a0','center',4);}}
+function drawSelect(){drawSelect0();if(NETF.on){txt(NETF.myPick>=0?(NETF.peerPick>=0?'PRONTI...':'IN ATTESA DELL\'AVVERSARIO...'):'SCEGLI IL TUO PERSONAGGIO · Q/E · L1/R1 LOCATION',W/2,526,20,'#ffe9a0','center',4);}}
 function drawSelect0(){
  HOT=[];bgMenu();
  const p0=G.phase===0,c0='#7fe0ff',c1='#ff8a8a';
@@ -2286,7 +2286,7 @@ function drawSelect0(){
  if(!NETF.on)txt(TOUCH?'Tocca un personaggio per sceglierlo · ◀ ▶ cambia location · frecce sul tile: skin':'Frecce/WASD scegli · Invio conferma · Q/E (L1/R1) location · Z/C (L2/R2) skin · Esc indietro',W/2,527,18,'#c9b88a','center',3,920);
 }
 function drawVS(){
- HOT=[{x:0,y:0,w:W,h:H,fn:()=>startMatch()}];bgMenu();
+ HOT=[{x:0,y:0,w:W,h:H,fn:()=>{if(!NETF.on)startMatch();}}];bgMenu();
  const a=PD(0),b=PD(1),t=G.sceneT,k=ease(Math.min(1,t/22));
  ctx.save();ctx.globalAlpha=.24;
  ctx.fillStyle=a.look.accent;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W/2+110,0);ctx.lineTo(W/2-110,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
@@ -2472,14 +2472,15 @@ function onlinePick(i){
 function tryStartOnline(){
  if(!NETF.host||NETF.myPick<0||NETF.peerPick<0)return;
  G.p1=NETF.myPick;G.p2=NETF.peerPick;G.mode='2p';buildMaps();
- TR.send({t:'start',p1:G.p1,p2:G.p2,k1:SK(0,G.p1),k2:SK(1,G.p2)});NETF.live=true;startMatch();
+ TR.send({t:'start',p1:G.p1,p2:G.p2,k1:SK(0,G.p1),k2:SK(1,G.p2)});NETF.live=true;G.scene='vs';G.sceneT=0;G.cine=null;G.banner=null;G.paused=false;sfx('gha');
 }
 function netData(m){
  if(!m||!m.t)return;
  if(m.t==='leave'){netLeave('L\'avversario ha lasciato la partita',true);return;}
- if(m.t==='cur'){NETF.peerCur=m.i;if(m.k!=null&&m.i>=0)G.skm[NETF.host?1:0][CHARS[m.i].id]=m.k|0;if(NETF.guest&&m.s!=null)G.stage=m.s;return;}
+ if(m.t==='cur'){NETF.peerCur=m.i;if(m.k!=null&&m.i>=0)G.skm[NETF.host?1:0][CHARS[m.i].id]=m.k|0;if(NETF.guest&&m.s!=null&&G.t-(NETF._stl||-999)>40)G.stage=m.s;return;}
+ if(m.t==='stg'&&NETF.host){G.stage=m.s|0;return;}
  if(m.t==='pick'){NETF.peerPick=m.i;G.skm[NETF.host?1:0][CHARS[m.i].id]=m.k|0;if(NETF.host){G.p2=m.i;}else{G.p1=m.i;}tryStartOnline();return;}
- if(m.t==='start'&&NETF.guest){G.p1=m.p1;G.p2=m.p2;G.skm[0][CHARS[m.p1].id]=m.k1|0;G.skm[1][CHARS[m.p2].id]=m.k2|0;NETF.live=true;return;}
+ if(m.t==='start'&&NETF.guest){G.p1=m.p1;G.p2=m.p2;G.skm[0][CHARS[m.p1].id]=m.k1|0;G.skm[1][CHARS[m.p2].id]=m.k2|0;NETF.live=true;NETF.last=null;G.scene='vs';G.sceneT=0;G.cine=null;G.banner=null;G.paused=false;sfx('gha');return;}
  if(m.t==='in'&&NETF.host){NETF.rin.held=m.h||{};for(const a in (m.p||{}))if(m.p[a])NETF.rin.p[a]=true;return;}
  if(m.t==='rematch'&&NETF.host&&G.scene==='result'){startMatch();return;}
  if(m.t==='snap'&&NETF.guest){if(NETF.live)NETF.last=m;return;}
@@ -2547,6 +2548,7 @@ function netTick(){
  }
  if(NETF.guest){
   if(!NETF.live)return false; // ancora in selezione
+  if(G.scene==='vs'&&!NETF.last){G.sceneT++;return true;}
   const s=NETF.last;NETF.last=null;
   if(!s&&!G.f[0])return true;
   if(s){stepFx();applySnap(s);}
