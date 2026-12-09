@@ -2315,15 +2315,19 @@ function update(){
 const QS=new URLSearchParams(location.search),TEST_RELAY=QS.get('relay');
 let AUTOJOIN=(QS.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)||null;
 const LOB={st:'choose',sel:0,code:'',typed:'',msg:'',t0:0};
-const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:global.stun.twilio.com:3478'},
-  {urls:'turn:staticauth.openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turns:staticauth.openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
+const TURN_URL='';   // endpoint del Worker Cloudflare che genera le credenziali TURN (worker/turn-worker.js)
+const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:global.stun.twilio.com:3478'}];
+let ICE_DYN=null,TRTOK=0;
+function loadIce(){
+ if(!TURN_URL)return Promise.resolve(ICE);
+ if(ICE_DYN&&Date.now()<ICE_DYN.exp)return Promise.resolve(ICE_DYN.v);
+ return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v);}};setTimeout(()=>fin(ICE),4500);
+  fetch(TURN_URL,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.iceServers)&&j.iceServers.length){ICE_DYN={v:j.iceServers.concat(ICE.slice(0,2)),exp:Date.now()+6*3600e3};fin(ICE_DYN.v);}else fin(ICE);}).catch(()=>fin(ICE));});
+}
 let TR=null;
 const JOINMSG={server:'Server di collegamento non raggiungibile. Online funziona solo aprendo il gioco da ybkzi.github.io/LBADD (non da dentro Claude).',peer:'Nessuna risposta dalla stanza: controlla il codice e che l\'amico sia ancora in attesa.',ice:'Collegamento diretto bloccato dalla rete (firewall o NAT). Prova con un\'altra rete o l\'hotspot del telefono.'};
 function joinFail(ph){if(NETF.on||LOB.st!=='joining')return;trClose();LOB.st='choose';LOB.msg=JOINMSG[ph||LOB.ph]||'Connessione non riuscita: riprova.';}
-function trClose(){try{TR&&TR.close();}catch(e){}TR=null;}
+function trClose(){TRTOK++;try{TR&&TR.close();}catch(e){}TR=null;}
 function trOpen(role,code,H){
  trClose();
  if(TEST_RELAY){const ws=new WebSocket(TEST_RELAY+'/?room='+code+'&role='+role);
@@ -2331,7 +2335,11 @@ function trOpen(role,code,H){
   ws.onclose=()=>H.close();ws.onerror=()=>H.err('relay');
   TR={send:o=>{if(ws.readyState===1)ws.send(JSON.stringify(o));},close:()=>{try{ws.close();}catch(e){}}};return;}
  if(typeof Peer==='undefined'){H.err('Online non disponibile in questa pagina: apri il gioco dal sito.');return;}
- const cfg={config:{iceServers:ICE}};
+ const tok=++TRTOK;
+ loadIce().then(ice=>{if(tok===TRTOK)startPeer(role,code,H,ice);});
+}
+function startPeer(role,code,H,ice){
+ const cfg={config:{iceServers:ice}};
  try{
  if(role==='host'){const p=new Peer('sbat-'+code,cfg);let c=null;
   TR={peer:p,conn:null,send:o=>{if(TR&&TR.conn&&TR.conn.open)TR.conn.send(o);},close:()=>{try{p.destroy();}catch(e){}}};
@@ -2347,7 +2355,7 @@ function trOpen(role,code,H){
  }catch(e){H.err('Online non disponibile: '+(e.message||e));}
 }
 const genCode=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s;};
-function goLobby(){G.scene='lobby';LOB.st='choose';LOB.sel=0;LOB.msg=LOB.msg||'';sfx('ui');}
+function goLobby(){loadIce();G.scene='lobby';LOB.st='choose';LOB.sel=0;LOB.msg=LOB.msg||'';sfx('ui');}
 function netHandlers(role){return{
  open:()=>{NETF.on=true;NETF.host=role==='host';NETF.guest=role==='guest';NETF.live=false;NETF.myPick=-1;NETF.peerPick=-1;NETF.peerCur=-1;NETF._sc=-9;NETF._ss=-9;NETF.rin={held:{},p:{}};NETF.fq=[];NETF.sq=[];NETF.last=null;
   G.mode='2p';G.play='vs';buildMaps();G.scene='select';G.phase=role==='host'?0:1;G.cur=role==='host'?0:1;G.paused=false;LOB.msg='';sfx('ok');},
@@ -2503,7 +2511,7 @@ function frame(now){
  while(acc>=1000/60){acc-=1000/60;update();}
  render();requestAnimationFrame(frame);
 }
-window.__sb={tryGHA,effMove,NPC,loadNpc,charReady,ensureChar,STS,AC:()=>AC,vo,VL,VO,SETS,SETOF,NETF,LOB,netHost,netJoin,netLeave,TR:()=>TR,fxTimeStop,sfx,SFX,fxDust,tsd:()=>!!TSD,rain:()=>!!RAINN,mst:()=>[!!AC&&AC.state,!!musBuf,!!musSrc,musGain?+musGain.gain.value.toFixed(2):null],G,update,render,CHARS,startMatch,GROUND,keys,MUS,pressedQ:()=>pressedQ};
+window.__sb={netHost,netJoin,buildSnap,tryGHA,effMove,NPC,loadNpc,charReady,ensureChar,STS,AC:()=>AC,vo,VL,VO,SETS,SETOF,NETF,LOB,netHost,netJoin,netLeave,TR:()=>TR,fxTimeStop,sfx,SFX,fxDust,tsd:()=>!!TSD,rain:()=>!!RAINN,mst:()=>[!!AC&&AC.state,!!musBuf,!!musSrc,musGain?+musGain.gain.value.toFixed(2):null],G,update,render,CHARS,startMatch,GROUND,keys,MUS,pressedQ:()=>pressedQ};
 applyOpt();
 requestAnimationFrame(frame);
 })();
