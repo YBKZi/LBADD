@@ -1324,7 +1324,7 @@ const bgC=document.createElement('canvas');bgC.width=W;bgC.height=H;
  g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,GROUND-8,W,2);
 })();
 /* ---------------- LOCATION ---------------- */
-const SKS={daniele:['dan','dan2','dan3','dan4'],kevin:['kev','kev2','kev3','kev4'],joker:['joker','joker2'],emanuele:['ema','ema3','ema2'],ronnie_vance:['npc_ronnie_vance','npc_ronnie_vance_stagione_4']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
+const SKS={daniele:['dan','dan4','dan3','dan2'],kevin:['kev','kev4','kev3','kev2'],joker:['joker','joker2'],emanuele:['ema','ema3','ema2'],ronnie_vance:['npc_ronnie_vance','npc_ronnie_vance_stagione_4']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
 /* PERSONAGGI EXTRA: sprite in npc/<id>.json, caricati a richiesta con loadNpc(id); stand con loadStand(chiave) */
 const NPC=[['egildo','EGILDO SPADA'],['simon','SIMON GRACE'],['don_michele','DON MICHELE'],['mavilia_grini','MAVILIA GRINI'],['mike_show_sha','MIKESHOWSHA']].map(a=>({id:a[0],name:a[1],sel:false}));
 /* schede fornite dall'utente (hex: potenza, velocità, raggio, durabilità, precisione, potenziale; A=5 … E=1) */
