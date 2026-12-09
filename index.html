@@ -1719,7 +1719,7 @@ function drawHUD(){
  ctx.fillStyle='rgba(8,5,18,.85)';ctx.beginPath();ctx.arc(W/2,44,32,0,7);ctx.fill();ctx.strokeStyle='#ffd678';ctx.lineWidth=3;ctx.stroke();
  txt(isFinite(G.timer)?String(Math.max(0,Math.ceil(G.timer/60))):'∞',W/2,60,44,'#fff','center');
  if(G.play==='training')drawTrainPanel();
- if(NETF.on&&NETF.ping!=null)txt('PING '+NETF.ping+' ms',W/2,H-26,14,NETF.ping<120?'#7dffa8':NETF.ping<220?'#ffd678':'#ff8a8a','center',3);
+ if(NETF.on&&NETF.ping!=null)txt('PING '+NETF.ping+' ms'+(NETF.route?' · '+NETF.route:''),W/2,H-26,14,NETF.ping<120?'#7dffa8':NETF.ping<220?'#ffd678':'#ff8a8a','center',3);
  if(G.hint>0&&G.scene==='fight'){ctx.globalAlpha=clamp(G.hint/60,0,1);const t1=TOUCH?'Tasti in basso: L leggero · H pesante · SP1/SP2 speciali · STAND · HEAT · DASH · II pausa':G.play==='training'?'WASD muovi · F G H attacchi · R stand · T Heat · V scatto · 1 manichino · 2 barre · 0 reset · Esc pausa':G.mode==='cc'?'Esc pausa · Q esci (dalla pausa)':G.mode==='cpu'?'WASD muovi · F leggero · G pesante · H speciale (S+H: speciale 2) · R stand · T Heat · V scatto · Esc pausa':'P1: WASD · F G H · R T V     P2: frecce · , . / · ; \' · Shift     Esc pausa';txt(t1,W/2,H-64,16,'#ffe9b0','center',4);ctx.globalAlpha=1;}
  const sb=G.sub;if(sb&&performance.now()<sb.until&&G.scene!=='result'){ctx.save();ctx.globalAlpha=clamp((sb.until-performance.now())/300,0,1);txt(sb.who,W/2,108,15,sb.col,'center',4);txt('“'+sb.s+'”',W/2,134,25,'#fff','center',5);ctx.restore();}
 }
@@ -2366,7 +2366,7 @@ function netHost(){LOB.code=genCode();LOB.st='hosting';LOB.msg='';LOB.t0=G.t;trO
 function netJoin(code){LOB.code=code;LOB.st='joining';LOB.msg='';LOB.t0=G.t;LOB.tr0=performance.now();LOB.ph='server';trOpen('guest',code,netHandlers('guest'));}
 function netLeave(msg,quiet){
  if(!quiet&&TR)try{TR.send({t:'leave'});}catch(e){}
- trClose();NETF.on=NETF.host=NETF.guest=NETF.live=false;NETF.fq=[];NETF.sq=[];NETF.myPick=NETF.peerPick=NETF.peerCur=-1;NETF.esc=0;
+ trClose();NETF.on=NETF.host=NETF.guest=NETF.live=false;NETF.route=null;NETF.bx=null;NETF.pxo=0;NETF.pr=[];NETF.fq=[];NETF.sq=[];NETF.myPick=NETF.peerPick=NETF.peerCur=-1;NETF.esc=0;
  G.mode='cpu';G.play='vs';NETF.ping=null;buildMaps();G.cine=null;G.paused=false;G.scene='menu';LOB.st='choose';LOB.msg=msg||'';G.hitstop=0;}
 function takeRin(){const r={held:Object.assign({},NETF.rin.held),p:NETF.rin.p};NETF.rin.p={};return r;}
 function onlinePick(i){
@@ -2417,7 +2417,31 @@ function applySnap(s){
  for(const e of s.fx)G.fx.push(e);
  for(const [n,a] of s.sf)sfx(n,a);
 }
+function predictGuest(inp,fresh){
+ const f=G.f[1];if(!f)return;
+ if(fresh||NETF.bx==null)NETF.bx=f.x;
+ const pr=NETF.pr||(NETF.pr=[]),ok=G.scene==='fight'&&f.state==='idle'&&f.y>=GROUND-1&&!(f.frozen>0)&&G.hitstop<=0&&!G.cine;
+ const dir=(inp.held.right?1:0)-(inp.held.left?1:0);
+ pr.push(ok&&!inp.held.down?dir*f.def.speed*(f.standOn?.92:1):0);if(pr.length>24)pr.shift();
+ const K=Math.min(12,Math.round((NETF.ping||0)/16.7));let t=0;
+ if(ok)for(let k=1;k<=K&&k<=pr.length;k++)t+=pr[pr.length-k];
+ NETF.pxo=(NETF.pxo||0)+(t-(NETF.pxo||0))*.6;
+ if(!ok&&Math.abs(NETF.pxo)<.5)NETF.pxo=0;
+ f.x=clamp(NETF.bx+NETF.pxo,58,W-58);
+}
+function netRoute(){
+ try{const pc=TR&&TR.conn&&TR.conn.peerConnection;if(!pc)return;
+  pc.getStats().then(st=>{let tr=null;const by={};st.forEach(r=>{by[r.id]=r;if(r.type==='transport')tr=r;});
+   let cp=tr&&tr.selectedCandidatePairId?by[tr.selectedCandidatePairId]:null;
+   if(!cp)st.forEach(r=>{if(r.type==='candidate-pair'&&(r.selected||(r.nominated&&r.state==='succeeded')))cp=r;});
+   if(!cp)return;const L=by[cp.localCandidateId],R=by[cp.remoteCandidateId];
+   const rl=(L&&L.candidateType==='relay')||(R&&R.candidateType==='relay');
+   const pr=rl?((L&&L.relayProtocol)||(L&&L.protocol)||'').toUpperCase():((L&&L.protocol)||'').toUpperCase();
+   NETF.route=rl?('RELAY'+(pr?' '+pr:'')):'DIRETTA'+(pr?' '+pr:'');
+  }).catch(()=>{});}catch(e){}
+}
 function netTick(){
+ if(G.t%120===0)netRoute();
  if(TR&&G.t%60===0)try{TR.send({t:'pi',ts:performance.now()});}catch(e){}
  // abbandono: tieni premuto Esc
  if(keys.Escape&&(MATCH_SC.includes(G.scene)))NETF.esc++;else NETF.esc=0;
@@ -2434,6 +2458,7 @@ function netTick(){
   if(s){stepFx();applySnap(s);}
   // input locale -> host
   const i=readInput(0);
+  predictGuest(i,!!s);
   if(G.scene==='result'){resultUpdate();if(!NETF.on||!NETF.live)return true;}
 
   if(TR)TR.send({t:'in',h:i.held,p:i.p});
