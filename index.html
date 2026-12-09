@@ -475,7 +475,7 @@ const REF_N=avgOf(nPow),REF_S=avgOf(sPow);
 CHARS.forEach(d=>{const h=d.hex;
  const pn=nPow(d),ps=sPow(d),sr=sRch(d);
  d.K={dmg:GRD(h[0],.12)*clamp(pn?REF_N/pn:1,.7,1.4),dmgS:GRD(h[0],.12)*clamp(ps?REF_S/ps:1,.6,1.6),reach:GRD(h[2],.10),reachS:sr?SPR[h[2]]/sr:GRD(h[2],.10),
-  st:1-(h[4]-4)*.08,combo:1-(h[4]-4)*.25,heat:GRD(h[5],.15),sg:GRD(h[5],.12),ult:GRD(h[5],.08),guard:1-(h[3]-4)*.10};
+  st:1-(h[4]-4)*.08,combo:1-(h[4]-4)*.25,heat:GRD(h[5],.12),sg:GRD(h[5],.12),ult:GRD(h[5],.08),guard:1-(h[3]-4)*.10};
  d.speed=3.6*GRD(h[1],.09);d.jump=-13.2*GRD(h[1],.02);d.hp=Math.round(1000*GRD(h[3],.09));});
 
 /* ---------------- STATO GLOBALE ---------------- */
@@ -524,7 +524,7 @@ function startAtk(f,m){
  if(m.isL)f.chain=m.chainIdx||0;
  sfx('whoosh',{h:(m.heavy||m.kind==='gha')?1:0,x:f.x});
 }
-const HK=.4,UMAX=1.8;
+const HK=1,UMAX=1.8;
 const addHeat=(f,v)=>{f.heat=Math.min(100,f.heat+v*HK);};
 function canPay(f,c){return !c||((c.sg==null||f.sg>=c.sg)&&(c.heat==null||f.heat>=c.heat));}
 function pay(f,c){if(!c)return;if(c.sg)f.sg-=c.sg;if(c.heat)f.heat-=c.heat;}
