@@ -1493,7 +1493,7 @@ const SETLD=k=>{const Z=SETS[k];return !!Z&&Z.img.complete&&Z.img.naturalWidth>0
 function charReady(i){const d=CHARS[i];if(!d||!d.npc)return true;const ks=SKS[d.id]||[d.sp];if(!ks.every(SETLD))return false;if(!d.st.spr)return true;if(d.st.armor)return SETLD('npc_'+d.st.spr);const Q=STS[d.st.spr];return !!Q&&Q.img.complete&&Q.img.naturalWidth>0;}
 function ensureChar(i){const d=CHARS[i];if(!d||!d.npc)return Promise.resolve();const ks=SKS[d.id]||[d.sp];return Promise.all(ks.map(k=>loadNpc(k.slice(4))).concat(!d.st.spr?[]:d.st.armor?[loadNpc(d.st.spr)]:[loadStand(d.st.spr)])).catch(()=>{});}
 let _pf=0;function prefetchChars(){if(_pf)return;_pf=1;let p=Promise.resolve();CHARS.forEach((d,i)=>{if(d.npc&&!d.locked)p=p.then(()=>ensureChar(i));});}
-function defOf(i,k){const d=CHARS[i];k=k|0;if(!d||!SKS[d.id]||!k)return d;const key=i+'_'+k;return SKD[key]||(SKD[key]=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{sp:SKS[d.id][k],skin:k,base:i}));}
+function defOf(i,k){const d=CHARS[i];k=k|0;if(!d||!SKS[d.id]||!k)return d;const key=i+'_'+k;return SKD[key]||(SKD[key]=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{sp:SKS[d.id][k],skin:k,base:i},d.id==='jotaro'&&k===1?{st:CHARS.find(c=>c.id==='daniele').st}:{}));}
 const SK=(s,i)=>(G.skm[s][CHARS[i].id]|0)%SKN(CHARS[i].id);
 function PD(s){const p=s?G.p2:G.p1;let k=SK(s,p);if(s===1&&G.p1===G.p2&&SKS[CHARS[p].id]&&SK(0,p)===k)k=(k+1)%SKN(CHARS[p].id);return defOf(p,k);}
 function skinSide(){return NETF.on?(NETF.host?0:1):(G.phase===0?0:1);}
