@@ -2404,19 +2404,19 @@ function selectUpdate(){
 function rspStart(){
  if(G.rsp)return;const n=CHARS.length+1,pool=CHARS.map((d,k)=>k).filter(k=>charReady(k)&&!CHARS[k].locked);
  if(!pool.length){sfx('block');return;}
- const tg=pool[(Math.random()*pool.length)|0],dist=((tg-G.cur)%n+n)%n,S=dist+n+(Math.random()*8|0);
+ const far=pool.filter(k=>((k-G.cur)%n+n)%n>=12),pl=far.length?far:pool,tg=pl[(Math.random()*pl.length)|0],dist=((tg-G.cur)%n+n)%n,S=dist||n;
  G.rsp={j:0,S,tg,w:0};
 }
 function rspStep(){
  const r=G.rsp,n=CHARS.length+1;if(!r)return;
  if(r.w>0){r.w--;return;}
- if(r.j>=r.S){G.rsp=null;G.cur=r.tg;const sd=NETF.on?(NETF.host?0:1):skinSide(),id=CHARS[r.tg].id;if(SKS[id]&&!(NETF.on&&NETF.myPick>=0)){G.skm[sd][id]=0;G.skSet[sd]=1;}SELP.fx=1.6;SELP.land=26;sfx('gha');return;}
- G.cur=(G.cur+1)%n;r.j++;const q=r.j/r.S;r.w=Math.round(1+11*q*q*q);if(r.w>2||r.j%2===0)sfx('ui');
+ if(r.j>=r.S){G.rsp=null;G.cur=r.tg;const sd=NETF.on?(NETF.host?0:1):skinSide(),id=CHARS[r.tg].id;if(SKS[id]&&!(NETF.on&&NETF.myPick>=0)){G.skm[sd][id]=0;G.skSet[sd]=1;}SELP.fx=1.6;SELP.land=26;return;}
+ G.cur=(G.cur+1)%n;r.j++;const q=r.j/r.S;r.w=Math.round(1+11*q*q*q);
 }
 function pick(i){
  if(i<CHARS.length&&CHARS[i].locked){sfx('block');return;}
- sfx('ui');
  if(i>=CHARS.length){rspStart();return;}
+ sfx('ui');
  if(!charReady(i)){ensureChar(i);return;}
  if(NETF.on){onlinePick(i);return;}
  if(G.phase===0){G.p1=i;if(G.play==='arcade'){startArcade();return;}if(G.mode==='cc')G.skm[0][CHARS[i].id]=0;G.phase=1;G.cur=i===0?1:0;}
@@ -2440,7 +2440,7 @@ function panel(def,x,y,w,h,col,tag,mirror){
  ctx.fillStyle='rgba(12,8,26,.9)';ctx.fillRect(x,y,w,h);
  ctx.save();ctx.beginPath();ctx.rect(x,y,w,170);ctx.clip();
  ctx.globalAlpha=.2;ctx.fillStyle=col;ctx.fillRect(x,y,w,170);ctx.globalAlpha=1;
- if(def&&!NEWC.includes(def.id)){if(portOK(def))drawFace(ctx,def,x+w/2,y+88,w-50,150,mirror);}
+ if(def&&(!NEWC.includes(def.id)||(!def._lk&&portOK(def)))){if(portOK(def))drawFace(ctx,def,x+w/2,y+90,w-40,156,mirror);}
  else if(def){const im=def._lk?npcFaces()[def.id]:(portOK(def)?SETOF(def).port[0]:null);if(im&&im.complete&&im.naturalWidth){ctx.save();if(mirror){ctx.translate(x+w,0);ctx.scale(-1,1);ctx.translate(-x,0);}try{if(def._lk)ctx.filter='grayscale(1) brightness(.78)';}catch(e){}drawTile(ctx,im,x+2,y+2,w-4,166,1.6);try{ctx.filter='none';}catch(e){}ctx.restore();}}
  
  ctx.restore();
@@ -2487,7 +2487,7 @@ function drawSelect0(){
   const pos=SELP.pos,fcs=p0?1:-1,rnd=G.cur>=CHARS.length,curD=rnd?null:defOf(G.cur,SKS[CHARS[G.cur].id]?SK(sd,G.cur):0),ac=curD&&!curD.locked?curD.look.accent:'#ffd678',col=p0?c0:c1;
   const tileImg=(d,i,x,y,w,h)=>{ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(x,y,w,h);
    if(d.locked){const im=F[d.id];if(im&&im.complete&&im.naturalWidth){try{ctx.filter='grayscale(1) brightness(.7)';}catch(e){}const r=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;ctx.drawImage(im,x+w/2-iw/2,y,iw,ih);try{ctx.filter='none';}catch(e){}}}
-   else if(charReady(i)&&portOK(d)){if(NEWC.includes(d.id))drawTile(ctx,SETOF(d).port[0],x,y,w,h,1.05);else drawFace(ctx,d,x+w/2,y+h/2,w,h,false);}
+   else if(charReady(i)&&portOK(d)){drawFace(ctx,d,x+w/2,y+h/2,w,h,false);}
    else{const im=F[d.id];if(im&&im.complete&&im.naturalWidth){try{ctx.filter='grayscale(.6) brightness(.7)';}catch(e){}const r=Math.min(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;ctx.drawImage(im,x+w/2-iw/2,y+h/2-ih/2,iw,ih);try{ctx.filter='none';}catch(e){}}}
    ctx.restore();};
   // sfondo del carosello
