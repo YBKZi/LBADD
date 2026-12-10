@@ -642,7 +642,7 @@ CHARS.forEach(d=>{const h=d.hex;
  d.speed=3.6*GRD(h[1],.09);d.jump=-13.2*GRD(h[1],.02);d.hp=Math.round(1000*GRD(h[3],.09));});
 
 /* ---------------- STATO GLOBALE ---------------- */
-const G={stage:0,stageCur:0,credit:0,scene:'title',mode:'cpu',diff:OPT.diff,play:'vs',vsMode:'cpu',skSet:[0,0],skm:[(()=>{try{return JSON.parse(localStorage.getItem('sbSkins'))||{};}catch(e){return {};}})(),{}],need:2,tr:{mode:0,inf:true,last:0,maxc:0},ms:null,arc:null,osel:0,vsel:0,rsel:0,menuSel:0,cur:0,phase:0,p1:0,p2:1,f:[null,null],proj:[],fx:[],round:1,timer:0,
+const G={stage:6,stageCur:0,credit:0,scene:'title',mode:'cpu',diff:OPT.diff,play:'vs',vsMode:'cpu',skSet:[0,0],skm:[(()=>{try{return JSON.parse(localStorage.getItem('sbSkins'))||{};}catch(e){return {};}})(),{}],need:2,tr:{mode:0,inf:true,last:0,maxc:0},ms:null,arc:null,osel:0,vsel:0,rsel:0,menuSel:0,cur:0,phase:0,p1:0,p2:1,f:[null,null],proj:[],fx:[],round:1,timer:0,
  hitstop:0,shake:0,flash:0,invert:0,cine:null,banner:null,paused:false,t:0,sceneT:0,msg:null,wins:[0,0],koWho:null,winner:-1,hint:0,roundWinner:-1};
 
 function newFighter(def,side){
