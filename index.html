@@ -2423,7 +2423,7 @@ function pick(i){
  sfx('ui');
  if(!charReady(i)){ensureChar(i);return;}
  if(NETF.on){onlinePick(i);return;}
- if(G.phase===0){G.p1=i;if(G.play==='arcade'){startArcade();return;}if(G.mode==='cc')G.skm[0][CHARS[i].id]=0;G.phase=1;G.cur=i===0?1:0;}
+ if(G.phase===0){G.p1=i;if(G.play==='arcade'){startArcade();return;}if(G.mode==='cc'&&!G.skSet[0])G.skm[0][CHARS[i].id]=0;G.phase=1;G.cur=i===0?1:0;}
  else{G.p2=i;if(G.mode!=='2p'&&G.play!=='training'&&!G.skSet[1])G.skm[1][CHARS[i].id]=0;G.scene='vs';G.sceneT=0;sfx('gha');}
 }
 const HEXL=['POTENZA','VELOCITÀ','RAGGIO','DURABILITÀ','PRECISIONE','POTENZIALE'],RANK=['E','D','C','B','A'];
