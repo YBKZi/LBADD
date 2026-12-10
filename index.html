@@ -1069,23 +1069,26 @@ function drawSprAt(key,x,y,sc,mirror,d){
 }
 const eo=k=>1-(1-k)*(1-k);
 const STZ=[1,1.2,1.4,1.35,1.3,1.12];let _zs=1;
-const HELD={silent_shout:{sc:.4,al:.96,def:[92,48],hands:{f0:[92,48],f1:[100,46],f2:[114,64],f3:[123,68],f4:[132,65],f5:[132,61],f6:[132,59],f7:[127,51],f8:[102,65],f9:[100,71],f10:[132,39],f11:[144,47],f12:[141,47],f13:[69,45],f14:[89,38],f15:[75,24],f16:[44,52],f17:[62,40],f18:[36,88],f19:[50,40]},grip:{"0":[31,70],"1":[32,72],"2":[31,71],"3":[30,66],"4":[29,75],"5":[33,84],"6":[36,86],"7":[39,81],"8":[31,85],"9":[29,80],"10":[20,65],"11":[16,36]}}};
-function drawHeld(f,key,ox,rot,sx,sy,S,bob){
+const HELD={silent_shout:{sc:.4,al:.96,def:[92,48],hands:{f0:[92,48],f1:[100,46],f2:[114,64],f3:[123,68],f4:[132,65],f5:[132,61],f6:[132,59],f7:[127,51],f8:[102,65],f9:[100,71],f10:[132,39],f11:[144,47],f12:[141,47],f13:[69,45],f14:[89,38],f15:[75,24],f16:[44,52],f17:[62,40],f18:[36,88],f19:[50,40]},grip:{"0":[31,70],"1":[32,72],"2":[31,71],"3":[30,66],"4":[29,75],"5":[33,84],"6":[36,86],"7":[39,81],"8":[31,85],"9":[29,80],"10":[20,65],"11":[16,36]}},sketchbook:{sc:.55,al:.97,def:[100,60],hands:{"f0":[100,60],"f1":[115,52],"f2":[112,45],"f3":[92,106],"f4":[72,98],"f5":[70,100],"f6":[88,102],"f7":[107,102],"f8":[98,95],"f9":[92,97],"f10":[102,92],"f11":[121,45],"f12":[170,35],"f13":[201,55],"f14":[60,55],"f15":[171,47],"f16":[92,42],"f17":[188,49],"f18":[132,60],"f19":[127,64],"f20":[50,55],"f21":[95,60],"f22":[66,78],"f29":[127,50],"f30":[60,60],"f31":[60,62]},grip:{"0":[34,62],"1":[38,66],"2":[38,64],"3":[40,64],"4":[28,58],"5":[34,64],"6":[38,66],"7":[42,68],"8":[50,48],"9":[46,58],"10":[56,60],"11":[56,60],"12":[56,46],"13":[62,50],"14":[44,46],"15":[40,40]}},octopus_garden:{back:1,sc:.86,al:.93,hands:{"f16":[14,60],"f17":[18,58]},grip:{}}};
+function drawHeld(f,key,ox,rot,sx,sy,S,bob,pre){
  const S0=f.def.st,H=S0&&HELD[S0.spr],Q=H&&STS[S0.spr];if(!Q||!(Q.img.complete&&Q.img.naturalWidth))return;
+ if(!!H.back!==!!pre)return;
  const st=f.state,m=f.atk,cineA=st==='cine'&&G.cine&&G.cine.a===f,sAtk=st==='atk'&&m&&(m.stand||f.standOn);
- if(st==='ko'||st==='knock'||st==='getup'||st==='hit'||st==='stun')return;
+ if(st==='ko'||st==='knock'||st==='getup'||(!H.back&&(st==='hit'||st==='stun')))return;
  if(!(f.standOn||sAtk||cineA))return;
  const ext=(sAtk||cineA)?(f.ext||0):0,barrage=!!(m&&m.multi&&sAtk)||(cineA&&G.cine.m.style!=='slash'),atk=!!(sAtk||cineA);
  let id;if(atk){if(barrage){const L=Q.bar;id=L[Math.floor(f.t/3)%L.length];}else id=ext<.2?Q.atk[0]:ext<.45?Q.atk[1]:ext<.75?Q.atk[2]:Q.atk[3];}else{const L=Q.idle;id=L[Math.floor(f.t/9)%L.length];}
  const gm=Q.m[id];if(!gm)return;
- const hd=H.hands[key]||H.def,gr=H.grip[id]||[30,70],gs=H.sc,mm=SETF(f).meta[key];if(!mm)return;
+ const mm=SETF(f).meta[key];if(!mm)return;
+ let hd,gr,gs=H.sc;
+ if(H.back){hd=H.hands[key]||[mm.px-20,62+Math.sin(f.t*.07)*2];gr=atk?[gm.w*.2,gm.h*.9]:[gm.w*.5+gm.w*.1,gm.h*.45];hd=[hd[0]-(atk?0:8),hd[1]+(atk?10:0)];}
+ else{hd=H.hands[key]||H.def;gr=H.grip[id]||[30,70];}
  ctx.save();ctx.translate(Math.round(f.x/PX)*PX,Math.round(f.y/PX)*PX);ctx.scale(f.face,1);ctx.translate(ox,0);ctx.rotate(rot);ctx.scale(sx*S,sy*S);
  ctx.translate(hd[0]-mm.px,hd[1]-mm.h+bob);
  ctx.scale(gs,gs);ctx.imageSmoothingEnabled=false;
- ctx.shadowColor=S0.glow;ctx.shadowBlur=16;ctx.globalAlpha=atk?H.al:H.al*(.9+.06*Math.sin(f.t*.09));
+ ctx.shadowColor=S0.glow;ctx.shadowBlur=H.back?10:16;ctx.globalAlpha=atk?H.al:H.al*(.9+.06*Math.sin(f.t*.09));
  ctx.drawImage(Q.img,gm.x,gm.y,gm.w,gm.h,-gr[0],-gr[1],gm.w,gm.h);
- ctx.shadowBlur=0;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.2;
- ctx.drawImage(Q.img,gm.x,gm.y,gm.w,gm.h,-gr[0],-gr[1],gm.w,gm.h);
+ if(!H.back){ctx.shadowBlur=0;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.2;ctx.drawImage(Q.img,gm.x,gm.y,gm.w,gm.h,-gr[0],-gr[1],gm.w,gm.h);}
  ctx.restore();
 }
 function drawSpriteChar(f){
@@ -1122,9 +1125,10 @@ function drawSpriteChar(f){
   blitSpr(mm,-mm.px,-mm.h+bob,Z);
   ctx.restore();try{ctx.filter='none';}catch(e){}
  };
+ if(f.def.st&&HELD[f.def.st.spr])drawHeld(f,key,ox,rot,sx,sy,S,bob,true);
  if(!Z.noFade&&f._ct<3&&f._prev&&Z.meta[f._prev]&&f._prev!==key&&!/^st/.test(key+f._prev)){const ga=ctx.globalAlpha;drawPose(Z.meta[f._prev],.55*(1-f._ct/3));ctx.globalAlpha=ga;}
  drawPose(m,1);
- if(f.def.st&&HELD[f.def.st.spr])drawHeld(f,key,ox,rot,sx,sy,S,bob);
+ if(f.def.st&&HELD[f.def.st.spr])drawHeld(f,key,ox,rot,sx,sy,S,bob,false);
  if(st==='stun'){const hy=f.y-178*(f.def.hs||1)*_zs;for(let i=0;i<3;i++){const a=f.t*.15+i*2.1;star5(ctx,f.x+Math.cos(a)*26,hy+Math.sin(a)*6,5.5,'#ffe27a');}}
 }
 /* ---- SET DI SPRITE ---- */
