@@ -464,15 +464,96 @@ const CHARS=[
   S1:SP({name:'Pugno Veterano',dmg:68,st:10,ac:4,rc:22,reach:150,h:46,hs:20,bs:12,kb:7,push:5,adv:6,knock:true,cost:{sg:18}}),
   S2:SP({name:'Scatto Verde',multi:{n:7,every:3},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:24}}),
   G:{name:'THE VETERAN',style:'barrage',total:335,dur:155,reach:210}},
-{ id:'cleo_nile',spr:true,npc:true,locked:true,sp:'npc_cleo_nile',name:'CLEO NILE',role:'STRATEGA',standName:"OCTOPUS'S GARDEN",
+{ id:'cleo_nile',spr:true,npc:true,sp:'npc_cleo_nile',name:'CLEO NILE',role:'STRATEGA',standName:"OCTOPUS'S GARDEN",
   line:'Mente logistica del duo, sorella di Ramses.',quote:'',
   stats:[4, 4, 5],hex:[4, 4, 5, 5, 5, 4],hp:1000,speed:3.6,jump:-13,
   look:LK({skin:'#e4b894',hair:'short',hc:'#d8b060',shirt:'#3a3a78',shirt2:'#4a4a90',sleeve:'#3a3a78',fore:'#3a3a78',pants:'#2e2e64',accent:'#d8b060'}),
-  st:{spr:null,style:'star',c1:'#8a8fa8',c2:'#d8dce8',c3:'#3a3e55',glow:'#b9c4ff'},
+  st:{spr:'octopus_garden',style:'star',c1:'#3a4ad8',c2:'#8ad8ff',c3:'#1a2a7a',glow:'#7ac8ff'},
   L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
   S1:SP({name:'Tentacle Bind',dmg:50,st:12,ac:5,rc:22,reach:230,h:40,hs:20,bs:12,kb:3,push:2,adv:4,knock:true,cost:{sg:18}}),
   S2:SP({name:'Drowning Vice',dmg:70,st:14,ac:5,rc:24,reach:200,h:50,hs:22,bs:14,kb:6,push:3,adv:3,knock:true,cost:{sg:22}}),
   G:{name:'HOSTAGE GRIP',style:'barrage',total:335,dur:155,reach:230}},
+{ id:'padre_alessandrini',spr:true,npc:true,sp:'npc_padre_alessandrini',name:'PADRE ALESSANDRINI',role:'',standName:'VINTAGE VULCAN',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d0a07c',hair:'short',hc:'#8a8a90',shirt:'#2a2a32',shirt2:'#2a2a32',sleeve:'#2a2a32',fore:'#d0a07c',pants:'#2a2a32',accent:'#d0a040'}),
+  st:{spr:'vintage_vulcan',style:'star',c1:'#7a5a2a',c2:'#e0a050',c3:'#3a2a14',glow:'#ffa040'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Pugno Sismico',dmg:72,st:10,ac:4,rc:20,reach:170,h:44,hs:20,bs:12,kb:8,push:4,adv:5,knock:true,cost:{sg:20}}),
+  S2:SP({name:'Fiammata dei Condotti',multi:{n:7,every:3},dmg:14,st:9,ac:18,rc:16,reach:200,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:24}}),
+  G:{name:'VINTAGE VULCAN',style:'barrage',total:335,dur:155,reach:200}},
+{ id:'vittorio_de_santis',spr:true,npc:true,sp:'npc_vittorio_de_santis',name:'VITTORIO DE SANTIS',role:'',standName:'STATE OF MIND',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'short',hc:'#d8b060',shirt:'#2a2a40',shirt2:'#2a2a40',sleeve:'#2a2a40',fore:'#d8a47e',pants:'#2a2a40',accent:'#e0b050'}),
+  st:{spr:'state_of_mind',style:'star',c1:'#c8a040',c2:'#fff0b0',c3:'#5a7a3a',glow:'#ffd070'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Sfera Tricolore',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,ox:46,y:-100,vx:13,w:46,h:46,dmg:56,life:60,style:'slash',hs:16,kb:6,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Ghost Step',dmg:60,st:10,ac:4,rc:20,reach:210,h:44,hs:20,bs:12,kb:5,push:4,adv:12,knock:true,cost:{sg:18}}),
+  G:{name:'STATE OF MIND',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'leon',spr:true,npc:true,sp:'npc_leon',name:'LEON',role:'',standName:'SKETCHBOOK',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'curly',hc:'#4a2e1e',shirt:'#b08a5a',shirt2:'#b08a5a',sleeve:'#b08a5a',fore:'#d8a47e',pants:'#2a2228',accent:'#e0b050'}),
+  st:{spr:'sketchbook',style:'star',c1:'#2a2a48',c2:'#e0b050',c3:'#14142a',glow:'#e0b050'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Ink Shot',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,ox:46,y:-90,vx:15,w:60,h:26,dmg:54,life:60,style:'slash',hs:16,kb:6,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Page Slash',dmg:60,st:10,ac:4,rc:20,reach:230,h:44,hs:20,bs:12,kb:5,push:4,adv:6,knock:true,cost:{sg:18}}),
+  G:{name:'SKETCHBOOK',style:'barrage',total:335,dur:155,reach:220}},
+{ id:'kalen',spr:true,npc:true,sp:'npc_kalen',name:'KALEN',role:'',standName:'K EXPERIENCE',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d0a07c',hair:'short',hc:'#2a1e1a',shirt:'#1a1a20',shirt2:'#1a1a20',sleeve:'#1a1a20',fore:'#d0a07c',pants:'#e8e8f0',accent:'#e0b050'}),
+  st:{spr:'k_experience',style:'star',c1:'#e8e0c8',c2:'#f0b830',c3:'#7a9a2a',glow:'#f0d860'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Vine Lash',dmg:58,st:10,ac:4,rc:20,reach:240,h:44,hs:20,bs:12,kb:5,push:4,adv:4,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Overgrowth',multi:{n:6,every:3},dmg:13,st:9,ac:18,rc:16,reach:170,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'K EXPERIENCE',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'jocelyn_garofoli',spr:true,npc:true,sp:'npc_jocelyn_garofoli',name:'JOCELYN GAROFOLI',role:'',standName:'BAD ROMANCE',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#e2b894',hair:'long',hc:'#3aaa6a',shirt:'#1a1a20',shirt2:'#1a1a20',sleeve:'#1a1a20',fore:'#e2b894',pants:'#1a1a20',accent:'#e0b050'}),
+  st:{spr:'bad_romance',style:'star',c1:'#c8c8d4',c2:'#ffffff',c3:'#5a5a6a',glow:'#c8d8ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Speed Trail',dmg:62,st:10,ac:4,rc:20,reach:200,h:44,hs:20,bs:12,kb:5,push:4,adv:12,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Rapid Fire',multi:{n:10,every:2},dmg:10,st:9,ac:18,rc:16,reach:130,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:24}}),
+  G:{name:'BAD ROMANCE',style:'barrage',total:335,dur:155,reach:210}},
+{ id:'germanotti',spr:true,npc:true,sp:'npc_germanotti',name:'GERMANOTTI',role:'',standName:'REWIND',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#e0b894',hair:'short',hc:'#e0c870',shirt:'#1a1a22',shirt2:'#1a1a22',sleeve:'#1a1a22',fore:'#e0b894',pants:'#1a1a22',accent:'#c070ff'}),
+  st:{spr:'rewind',style:'star',c1:'#2a1a3a',c2:'#c070ff',c3:'#e0b030',glow:'#b070ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Clock Slash',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,ox:46,y:-100,vx:14,w:56,h:60,dmg:58,life:60,style:'slash',hs:16,kb:6,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Rewind Rush',multi:{n:8,every:2},dmg:11,st:9,ac:18,rc:16,reach:120,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:24}}),
+  G:{name:'REWIND',style:'barrage',total:335,dur:155,reach:220}},
+{ id:'gallorini',spr:true,npc:true,sp:'npc_gallorini',name:'GALLORINI',role:'',standName:'ROYAL BLADE',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'curly',hc:'#1a1a1a',shirt:'#1a1a1e',shirt2:'#1a1a1e',sleeve:'#1a1a1e',fore:'#d8a47e',pants:'#1a1a1e',accent:'#e0b050'}),
+  st:{spr:'royal_blade',style:'star',c1:'#1a1a1e',c2:'#e0b050',c3:'#4a3a14',glow:'#ffd070'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Thrust',dmg:64,st:10,ac:4,rc:20,reach:250,h:44,hs:20,bs:12,kb:6,push:4,adv:8,knock:true,cost:{sg:18}}),
+  S2:SP({name:'Riposte Flurry',multi:{n:6,every:3},dmg:13,st:9,ac:18,rc:16,reach:210,h:70,hs:11,bs:7,kb:6,push:2,adv:3,heat:2,knock:true,cost:{sg:22}}),
+  G:{name:'ROYAL BLADE',style:'barrage',total:335,dur:155,reach:240}},
+{ id:'cecilia',spr:true,npc:true,sp:'npc_cecilia',name:'CECILIA',role:'',standName:'VELVET ECHO',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#e0b894',hair:'long',hc:'#5a3a24',shirt:'#c8b0d8',shirt2:'#c8b0d8',sleeve:'#c8b0d8',fore:'#e0b894',pants:'#4a3a6a',accent:'#c080ff'}),
+  st:{spr:'velvet_echo',style:'star',c1:'#e8d8e8',c2:'#c080ff',c3:'#7a4aa8',glow:'#c080ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Sound Ring',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,ox:46,y:-100,vx:12,w:70,h:70,dmg:52,life:60,style:'slash',hs:16,kb:6,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Echo Burst',dmg:58,st:10,ac:4,rc:20,reach:200,h:44,hs:20,bs:12,kb:6,push:4,adv:5,knock:true,cost:{sg:18}}),
+  G:{name:'VELVET ECHO',style:'barrage',total:335,dur:155,reach:220}},
+{ id:'alexis_vel_palum',spr:true,npc:true,sp:'npc_alexis_vel_palum',name:'ALEXIS VEL PALUM',role:'',standName:'THE SILENCE',
+  line:'',quote:'',
+  stats:[3, 3, 3],hex:[3, 3, 3, 3, 3, 3],hp:1000,speed:3.6,jump:-13,
+  look:LK({skin:'#d8a47e',hair:'short',hc:'#2a2a2a',shirt:'#2a2038',shirt2:'#2a2038',sleeve:'#2a2038',fore:'#d8a47e',pants:'#2a2038',accent:'#80c8ff'}),
+  st:{spr:'the_silence',style:'star',c1:'#3a2a68',c2:'#80d8ff',c3:'#1a1238',glow:'#70c8ff'},
+  L:[M(base.L1,{dmg:26}),M(base.L2,{dmg:26}),M(base.L3,{dmg:35})],H:M(base.H,{dmg:68}),A:base.A,
+  S1:SP({name:'Glitch Wave',kind:'cast',type:'point',st:14,ac:2,rc:20,proj:{at:14,ox:46,y:-100,vx:14,w:60,h:50,dmg:56,life:60,style:'slash',hs:16,kb:6,knock:true},noHit:true,cost:{sg:18}}),
+  S2:SP({name:'Blue Spiral',dmg:62,st:10,ac:4,rc:20,reach:200,h:44,hs:20,bs:12,kb:6,push:4,adv:6,knock:true,cost:{sg:18}}),
+  G:{name:'THE SILENCE',style:'barrage',total:335,dur:155,reach:220}},
 { id:'dante_ciclone',spr:true,npc:true,sp:'npc_dante_ciclone',name:'DANTE CICLONE',role:'PILOTA',standName:'NIGHT FLIGHT',
   line:'Pilota privato, ambizioso e arrogante.',quote:'La velocità è tutto.',
   stats:[3, 4, 4],hex:[3, 4, 4, 3, 4, 3],hp:1000,speed:3.6,jump:-13,
@@ -538,9 +619,9 @@ const CHARS=[
   G:{name:'EVENT HORIZON',style:'barrage',total:335,dur:155,reach:200}}
 ];
 CHARS[0].S2=CHARS[0].S1;
-{const ORD=['daniele','kevin','emanuele','favij','max_temper','simon','mike_show_sha','egildo','joker','ciccio','dexter','don_michele','jotaro','gioele','mavilia_grini','ronnie_vance','vince_voodoo','pery','dante_ciclone','ramses_nile','max_midnight','v','viktor_kane','cleo_nile'];const rk=d=>{const i=ORD.indexOf(d.id);return i<0?99:i;};CHARS.sort((a,b)=>rk(a)-rk(b));}
+{const ORD=['daniele','kevin','emanuele','favij','max_temper','simon','mike_show_sha','egildo','joker','ciccio','dexter','don_michele','jotaro','gioele','mavilia_grini','ronnie_vance','vince_voodoo','pery','dante_ciclone','ramses_nile','max_midnight','v','viktor_kane','cleo_nile','padre_alessandrini','vittorio_de_santis','leon','kalen','jocelyn_garofoli','germanotti','gallorini','cecilia','alexis_vel_palum'];const rk=d=>{const i=ORD.indexOf(d.id);return i<0?99:i;};CHARS.sort((a,b)=>rk(a)-rk(b));}
 // statistiche -> gioco (B = valore di riferimento)
-const HCM={emanuele:185,daniele:175,kevin:180,joker:190,jotaro:195,favij:178,gioele:180,max_temper:178,ronnie_vance:180,ciccio:180,dexter:178,egildo:175,simon:185,don_michele:182,mavilia_grini:168,mike_show_sha:180,cleo_nile:170,dante_ciclone:180,max_midnight:188,pery:176,ramses_nile:182,v:170,viktor_kane:176,vince_voodoo:184},HPX={emanuele:179,daniele:192,kevin:192,joker:192,jotaro:185,favij:185,gioele:185,max_temper:185,ronnie_vance:185,ciccio:185,dexter:185,egildo:185,simon:185,don_michele:185,mavilia_grini:185,mike_show_sha:185,cleo_nile:185,dante_ciclone:185,max_midnight:185,pery:185,ramses_nile:185,v:185,viktor_kane:185,vince_voodoo:185};
+const HCM={emanuele:185,daniele:175,kevin:180,joker:190,jotaro:195,favij:178,gioele:180,max_temper:178,ronnie_vance:180,ciccio:180,dexter:178,egildo:175,simon:185,don_michele:182,mavilia_grini:168,mike_show_sha:180,cleo_nile:170,dante_ciclone:180,max_midnight:188,pery:176,ramses_nile:182,v:170,viktor_kane:176,vince_voodoo:184,padre_alessandrini:180,vittorio_de_santis:185,leon:176,kalen:183,jocelyn_garofoli:168,germanotti:182,gallorini:184,cecilia:166,alexis_vel_palum:178},HPX={emanuele:179,daniele:192,kevin:192,joker:192,jotaro:185,favij:185,gioele:185,max_temper:185,ronnie_vance:185,ciccio:185,dexter:185,egildo:185,simon:185,don_michele:185,mavilia_grini:185,mike_show_sha:185,cleo_nile:185,dante_ciclone:185,max_midnight:185,pery:185,ramses_nile:185,v:185,viktor_kane:185,vince_voodoo:185,padre_alessandrini:185,vittorio_de_santis:185,leon:185,kalen:185,jocelyn_garofoli:185,germanotti:185,gallorini:185,cecilia:185,alexis_vel_palum:185};
 CHARS.forEach(d=>{d.hs=(HCM[d.id]/185*179)/HPX[d.id];});
 // l'esagono [potenza, velocità, raggio, durabilità, precisione, potenziale] è l'unica fonte delle statistiche:
 // i dati delle singole mosse danno solo la forma, qui vengono ricondotti a un riferimento comune e poi scalati dal grado
@@ -549,7 +630,7 @@ const sMoves=d=>[d.S1,d.S2].filter((m,i,a)=>m&&a.indexOf(m)===i);
 const nPow=d=>{const L=d.L.reduce((a,m)=>a+m.dmg,0)/d.L.length;return (L+d.H.dmg/2.6)/2;};
 const sPow=d=>{const v=sMoves(d).map(m=>m.proj?m.proj.dmg*(m.proj.list?m.proj.list.length:1):(m.dmg!=null?m.dmg*(m.multi?m.multi.n:1):null)).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;};
 const sRch=d=>{const v=sMoves(d).filter(m=>m.reach>0&&!m.proj).map(m=>m.reach);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;};
-const NEWC=['cleo_nile','dante_ciclone','max_midnight','pery','ramses_nile','v','viktor_kane','vince_voodoo'];
+const NEWC=['cleo_nile','padre_alessandrini','vittorio_de_santis','leon','kalen','jocelyn_garofoli','germanotti','gallorini','cecilia','alexis_vel_palum','dante_ciclone','max_midnight','pery','ramses_nile','v','viktor_kane','vince_voodoo'];
 const UNL=(()=>{try{return JSON.parse(localStorage.getItem('sbUnl'))||[];}catch(e){return [];}})();CHARS.forEach(d=>{if(d.locked&&UNL.indexOf(d.id)>=0)d.locked=false;});
 function unlockChar(id,on){const d=CHARS.find(c=>c.id===id);if(!d)return false;d.locked=on===false;try{const u=new Set(UNL);if(d.locked)u.delete(id);else u.add(id);localStorage.setItem('sbUnl',JSON.stringify([...u]));}catch(e){}return true;}
 const avgOf=f=>{const v=CHARS.filter(d=>NEWC.indexOf(d.id)<0).map(f).filter(x=>x>0);return v.reduce((a,b)=>a+b,0)/v.length;};
@@ -1409,7 +1490,7 @@ const bgC=document.createElement('canvas');bgC.width=W;bgC.height=H;
  g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,GROUND-8,W,2);
 })();
 /* ---------------- LOCATION ---------------- */
-const SKS={daniele:['dan','dan4','dan3','dan2'],kevin:['kev','kev4','kev3','kev2'],joker:['joker','joker2'],emanuele:['ema','ema3','ema2'],jotaro:['npc_jotaro','npc_jotaro_stardust'],ronnie_vance:['npc_ronnie_vance','npc_ronnie_vance_stagione_4']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
+const SKS={daniele:['dan','dan4','dan3','dan2'],kevin:['kev','kev4','kev3','kev2'],joker:['joker','joker2'],emanuele:['ema','ema3','ema2'],jotaro:['npc_jotaro','npc_jotaro_stardust','npc_jotaro_ricordi','npc_jotaro_nero'],ronnie_vance:['npc_ronnie_vance','npc_ronnie_vance_stagione_4']},SKD={};const SKN=id=>SKS[id]?SKS[id].length:1;
 /* PERSONAGGI EXTRA: sprite in npc/<id>.json, caricati a richiesta con loadNpc(id); stand con loadStand(chiave) */
 const NPC=[['egildo','EGILDO SPADA'],['simon','SIMON GRACE'],['don_michele','DON MICHELE'],['mavilia_grini','MAVILIA GRINI'],['mike_show_sha','MIKESHOWSHA']].map(a=>({id:a[0],name:a[1],sel:false}));
 /* schede fornite dall'utente (hex: potenza, velocità, raggio, durabilità, precisione, potenziale; A=5 … E=1) */
@@ -1438,9 +1519,20 @@ NPC.forEach(n=>Object.assign(n,NPCI[n.id]||{}));
 /* volti piccoli (schermata di selezione) */
 let NPCF=null;
 function npcFaces(){if(NPCF)return NPCF;NPCF={};fetch('npc/faces.json').then(r=>r.json()).then(d=>{for(const k in d){const im=new Image();im.src='data:image/png;base64,'+d[k];NPCF[k]=im;}}).catch(()=>{});return NPCF;}
-const NPCST=[{id:'vip_room',name:'VIP ROOM',owner:'pery'},{id:'night_flight',name:'NIGHT FLIGHT',owner:'dante_ciclone'},{id:'heavy_concrete',name:'HEAVY CONCRETE',owner:'vince_voodoo'},{id:'holy_diver',name:'HOLY DIVER',owner:'ramses_nile'},{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'},{id:'crazy_diamond',name:'CRAZY DIAMOND',owner:'simon'},{id:'the_veteran',name:'THE VETERAN',owner:'mike_show_sha'},{id:'zipper_lady',name:'ZIPPER LADY',owner:'mavilia_grini'},{id:'smoky_memory',name:'SMOKY MEMORY',owner:'egildo'},{id:'radio_maria',name:'RADIO MARIA',owner:'don_michele'},{id:'silent_shout',name:'SILENT SHOUT',owner:'v'},{id:'aethelred',name:'AETHELRED',owner:'max_midnight'},{id:'karma_police',name:'KARMA POLICE',owner:'viktor_kane'}];
+const NPCST=[{id:'vip_room',name:'VIP ROOM',owner:'pery'},{id:'night_flight',name:'NIGHT FLIGHT',owner:'dante_ciclone'},{id:'heavy_concrete',name:'HEAVY CONCRETE',owner:'vince_voodoo'},{id:'holy_diver',name:'HOLY DIVER',owner:'ramses_nile'},{id:'gioele_stand',name:'BLOOD RED SKIES',owner:'gioele'},{id:'chromatic_vanguard',name:'CHROMATIC VANGUARD',owner:'favij'},{id:'free_bird',name:'FREE BIRD',owner:'ronnie_vance'},{id:'shell_shock',name:'SHELL SHOCK',owner:'ciccio'},{id:'synthetic_pulse',name:'SYNTHETIC PULSE',owner:'max_temper'},{id:'star_platinum',name:'STAR PLATINUM',owner:'jotaro'},{id:'dollar_bill',name:'DOLLAR BILL',owner:'dexter'},{id:'crazy_diamond',name:'CRAZY DIAMOND',owner:'simon'},{id:'the_veteran',name:'THE VETERAN',owner:'mike_show_sha'},{id:'zipper_lady',name:'ZIPPER LADY',owner:'mavilia_grini'},{id:'smoky_memory',name:'SMOKY MEMORY',owner:'egildo'},{id:'radio_maria',name:'RADIO MARIA',owner:'don_michele'},{id:'silent_shout',name:'SILENT SHOUT',owner:'v'},{id:'aethelred',name:'AETHELRED',owner:'max_midnight'},{id:'karma_police',name:'KARMA POLICE',owner:'viktor_kane'},{id:'bad_romance',name:'BAD ROMANCE',owner:'jocelyn_garofoli'},{id:'sketchbook',name:'SKETCHBOOK',owner:'leon'},{id:'k_experience',name:'K EXPERIENCE',owner:'kalen'},{id:'the_silence',name:'THE SILENCE',owner:'alexis_vel_palum'},{id:'state_of_mind',name:'STATE OF MIND',owner:'vittorio_de_santis'},{id:'rewind',name:'REWIND',owner:'germanotti'},{id:'vintage_vulcan',name:'VINTAGE VULCAN',owner:'padre_alessandrini'},{id:'royal_blade',name:'ROYAL BLADE',owner:'gallorini'},{id:'velvet_echo',name:'VELVET ECHO',owner:'cecilia'},{id:'octopus_garden',name:'OCTOPUS\'S GARDEN',owner:'cleo_nile'}];
 /* pose per ogni sheet (indici dei frame) */
 const NPCR={
+ padre_alessandrini:{idle:[0,1,2,1],walk:[3,4,5,6,7],pre:8,punch:9,punch2:10,cast:11,kick:12,heavyW:13,heavyS:14,dash:5,dashB:7,block:15,guard:16,hit:17,knockAir:18,knockGround:19,ko:20,getup:[21,22,18],jump:6,ghaA:23,ghaB:24},
+ vittorio_de_santis:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[24,26,27],jump:28,ghaA:14,ghaB:29},
+ leon:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:30,ghaB:31},
+ kalen:{idle:[0,1,2,3,2,1],walk:[4,5,6,7,8,9,10,11],pre:12,punch:13,punch2:14,cast:15,kick:16,heavyW:17,heavyS:18,dash:19,dashB:20,block:21,guard:22,hit:23,knockAir:24,knockGround:25,ko:26,getup:[27,28,29],jump:30,ghaA:15,ghaB:31},
+ jocelyn_garofoli:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:14,ghaB:30},
+ germanotti:{idle:[0,1,2,3,2,1],walk:[4,5,6,7,8,9,10,11],pre:12,punch:13,punch2:14,cast:15,kick:16,heavyW:17,heavyS:18,dash:19,dashB:20,block:21,guard:22,hit:23,knockAir:24,knockGround:25,ko:26,getup:[27,28,29],jump:30,ghaA:15,ghaB:31},
+ gallorini:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:10,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,26,27],jump:28,ghaA:14,ghaB:29},
+ cecilia:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:14,ghaB:30},
+ alexis_vel_palum:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:14,ghaB:30},
+ jotaro_ricordi:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:14,ghaB:30},
+ jotaro_nero:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:16,heavyS:17,dash:18,dashB:19,block:20,guard:21,hit:22,knockAir:23,knockGround:24,ko:25,getup:[26,27,28],jump:29,ghaA:14,ghaB:30},
  cleo_nile:{idle:[0,1,2,3,2,1],walk:[4,5,6,7,8,9,10,11],pre:12,punch:13,punch2:14,cast:15,kick:16,heavyW:17,heavyS:16,dash:10,dashB:18,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,26,27],jump:28,ghaA:13,ghaB:14},
  dante_ciclone:{idle:[0,1,0,1],walk:[2,3,4,5,6,7,8],pre:1,punch:9,punch2:10,cast:11,kick:12,heavyW:13,heavyS:14,dash:15,dashB:16,block:17,guard:17,hit:18,knockAir:19,knockGround:20,ko:21,getup:[22,20,23],jump:24,ghaA:11,ghaB:25},
  max_midnight:{idle:[0,1,2,1],walk:[3,4,5,6,7,8,9,10],pre:11,punch:12,punch2:13,cast:14,kick:15,heavyW:11,heavyS:16,dash:17,dashB:18,block:19,guard:20,hit:21,knockAir:22,knockGround:23,ko:24,getup:[25,26,27],jump:28,ghaA:12,ghaB:13},
@@ -1465,9 +1557,19 @@ const NPCR={
  mavilia_grini:{idle:[0,1,2,3,4,5,4,3,2,1],walk:[12,13,14,15,16,17,18],pre:21,punch:26,punch2:28,cast:10,kick:38,heavyW:36,heavyS:37,dash:40,dashB:31,block:35,guard:33,hit:46,knockAir:48,knockGround:52,ko:54,getup:[52,50,51],jump:30,ghaA:26,ghaB:28},
  mike_show_sha:{idle:[0,1,2,3,4,5,6,5,4,3,2,1],walk:[10,11,12,13,14,15,16,17],pre:18,punch:26,punch2:27,cast:26,kick:31,heavyW:29,heavyS:31,dash:35,dashB:37,block:20,guard:19,hit:52,knockAir:55,knockGround:56,ko:58,getup:[57,44,50],jump:39,ghaA:26,ghaB:27}
 };
-const NPCRIM={cleo_nile:'rgba(190,170,255,.7)',dante_ciclone:'rgba(255,210,150,.7)',max_midnight:'rgba(200,150,255,.7)',pery:'rgba(120,255,200,.7)',ramses_nile:'rgba(140,190,255,.7)',v:'rgba(255,200,140,.7)',viktor_kane:'rgba(255,215,130,.7)',vince_voodoo:'rgba(255,170,140,.7)',jotaro_stardust:'rgba(205,195,255,.75)',holy_diver:'rgba(150,215,255,.75)',favij:'rgba(200,130,255,.7)',gioele:'rgba(255,205,130,.7)',max_temper:'rgba(255,175,120,.7)',ronnie_vance:'rgba(255,205,150,.7)',ronnie_vance_stagione_4:'rgba(255,205,150,.7)',ciccio:'rgba(255,225,120,.7)',jotaro:'rgba(205,195,255,.75)',dexter:'rgba(140,255,175,.7)',egildo:'rgba(170,175,255,.7)',simon:'rgba(255,175,205,.7)',don_michele:'rgba(255,225,130,.7)',mavilia_grini:'rgba(255,130,120,.7)',mike_show_sha:'rgba(255,205,150,.7)'};
+const NPCRIM={padre_alessandrini:'rgba(255,190,120,.7)',vittorio_de_santis:'rgba(255,230,150,.7)',leon:'rgba(255,215,160,.7)',kalen:'rgba(255,230,150,.7)',jocelyn_garofoli:'rgba(190,255,215,.7)',germanotti:'rgba(210,150,255,.7)',gallorini:'rgba(255,215,130,.7)',cecilia:'rgba(215,170,255,.7)',alexis_vel_palum:'rgba(170,200,255,.7)',jotaro_ricordi:'rgba(205,195,255,.75)',jotaro_nero:'rgba(205,195,255,.75)',cleo_nile:'rgba(190,170,255,.7)',dante_ciclone:'rgba(255,210,150,.7)',max_midnight:'rgba(200,150,255,.7)',pery:'rgba(120,255,200,.7)',ramses_nile:'rgba(140,190,255,.7)',v:'rgba(255,200,140,.7)',viktor_kane:'rgba(255,215,130,.7)',vince_voodoo:'rgba(255,170,140,.7)',jotaro_stardust:'rgba(205,195,255,.75)',holy_diver:'rgba(150,215,255,.75)',favij:'rgba(200,130,255,.7)',gioele:'rgba(255,205,130,.7)',max_temper:'rgba(255,175,120,.7)',ronnie_vance:'rgba(255,205,150,.7)',ronnie_vance_stagione_4:'rgba(255,205,150,.7)',ciccio:'rgba(255,225,120,.7)',jotaro:'rgba(205,195,255,.75)',dexter:'rgba(140,255,175,.7)',egildo:'rgba(170,175,255,.7)',simon:'rgba(255,175,205,.7)',don_michele:'rgba(255,225,130,.7)',mavilia_grini:'rgba(255,130,120,.7)',mike_show_sha:'rgba(255,205,150,.7)'};
 /* sequenze dei frame degli stand */
 const NPCSTC={
+ bad_romance:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[5,6,7,8,9,8,7,6]},
+ sketchbook:{idle:[0,1,2,3,2,1],atk:[4,5,6,7],bar:[8,9,10,11,12,13,14,15],dy:85},
+ k_experience:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[7,5,6,8,9,6,5,4]},
+ the_silence:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[4,7,5,6,5,7,6,5]},
+ state_of_mind:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[7,8,9,10,11,10,12,9]},
+ rewind:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[5,6,7,8,5,6,9,10]},
+ vintage_vulcan:{idle:[0,1,0,1],atk:[2,3,4,5],bar:[6,7,8,9,10,9,8,7]},
+ royal_blade:{idle:[0,1,0,1],atk:[2,3,4,5],bar:[3,4,5,6,7,8,6,5]},
+ velvet_echo:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[7,8,9,10,11,12,10,9]},
+ octopus_garden:{idle:[0,1,2,3,2,1],atk:[4,5,6,7],bar:[6,8,9,7,10,7,9,8],dy:30},
  vip_room:{idle:[0,1,2,1],atk:[3,4,5,6],bar:[7,6,8,9,10,11,10,9]},
  silent_shout:{idle:[0,1,2,3,2,1],atk:[4,5,6,7],bar:[8,9,10,11,10,9],dy:40},
  aethelred:{idle:[0,1,2,1],atk:[4,5,6,7],bar:[8,9,10,11,10,9],k:1.08},
